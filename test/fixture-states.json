@@ -1,4 +1,16 @@
 {
+"switch.weihnachtsbeleuchtung": {
+"attributes": {
+"friendly_name": "Weihnachtsbeleuchtung"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "switch.weihnachtsbeleuchtung",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "on"
+},
 "automation.schlafzimmer_heizung": {
 "attributes": {
 "friendly_name": "Schlafzimmer Heizung",

@@ -233,10 +233,19 @@ for (const [vn, states] of VARIANTS) for (const t of TARGETS.filter((x) => !only
   for (const [m, on] of [['1', true], ['0', false]]) {
     await check(`weihnachten ${on ? 'an' : 'aus'}`, ([m, on]) => {
       const el = window.__el; el._closeSheet(); el._v = 'home'; el._xmPref = m; el._sig = ''; el._render();
-      const r = el.shadowRoot, ok = r.querySelector('.app').classList.contains('xmas') === on && !!r.querySelector('main .xm') === on && (r.querySelectorAll('.bg .xg i').length > 0 || !on);
+      const r = el.shadowRoot, ok = r.querySelector('.app').classList.contains('xmas') === on && !!r.querySelector('main .xm') === on && (r.querySelectorAll('.bg .xg i').length > 0 && r.querySelectorAll('.xtm .xtl').length > 0 && r.querySelectorAll('.bg .xk .xb').length > 0 || !on);
       return ok ? r.querySelector('main').textContent.trim().length : 0;
     }, [m, on]);
   }
+  // Baum-Lichterkette folgt dem Schalter der Weihnachtsbeleuchtung
+  await check('weihnachten baumlichter', () => {
+    const el = window.__el, e = el._c.xmasLights, st = el._h.states[e], app = el.shadowRoot.querySelector('.app');
+    if (!st) return 999;
+    el._xmPref = '1'; el._h = { ...el._h, states: { ...el._h.states, [e]: { ...st, state: 'off' } } }; el._sig = ''; el._render();
+    const off = !app.classList.contains('xlit');
+    el._h = { ...el._h, states: { ...el._h.states, [e]: { ...st, state: 'on' } } }; el._sig = ''; el._render();
+    return off && app.classList.contains('xlit') ? 999 : 0;
+  });
   await page.evaluate(() => { const el = window.__el; el._xmPref = null; el._sig = ''; el._render(); });
   if (t.tag.endsWith('wide')) {
     await check('bildschirmschoner', () => { const el = window.__el; el._closeSheet(); el._v = 'home'; el._render(); el._mornForce = true; el._ambOn(); el._amb_el.style.animation = 'none'; return el.shadowRoot.querySelector('.amb').textContent.trim().length; });

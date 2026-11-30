@@ -16,12 +16,44 @@
     const on = this._xmasOn();
     if (this._app) this._app.classList.toggle('xmas', on);
     if (this._amb_el) this._amb_el.classList.toggle('xmas', on);
-    if (on && this._app) { const g = this._app.querySelector('.bg .xg'); if (g && !g.firstChild) g.innerHTML = this._xmasGarland(WALL_UI ? 6 : 3, 14); }
+    if (on && this._app) {
+      const g = this._app.querySelector('.bg .xg'); if (g && !g.firstChild) g.innerHTML = this._xmasGarland(WALL_UI ? 6 : 3, 14);
+      const k = this._app.querySelector('.bg .xk'); if (k && !k.firstChild) k.innerHTML = this._xmasBaubles(WALL_UI ? [[17, 120, 0], [41, 60, 1], [63, 150, 2], [86, 90, 3]] : [[12, 70, 0], [88, 110, 2]]);
+    }
+    this._app?.classList.toggle('xlit', this._xmasLit());
     return on;
+  }
+  /* Baum-Lichterkette: folgt dem Schalter der echten Weihnachtsbeleuchtung (xmasLights, Automation „Weihnachtsdeko“).
+     Gibt es den Schalter nicht, leuchtet sie immer. */
+  _xmasLit() { const e = this._c?.xmasLights, s = e && this._h && this._s(e); return !e || !s || s.state === 'on'; }
+  /* Lichterbaum (SVG): angedeuteter Kegel, darum eine Spirale aus warmweißen Lichtern (vorne größer und heller,
+     hinten kleiner), oben ein feiner Stern. Die Lichter sind auf drei Gruppen verteilt, damit nur drei Elemente funkeln. */
+  _xmasTree(id) {
+    let svg = `<svg viewBox="0 0 200 290" aria-hidden="true"><defs><linearGradient id="xtg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5c3a" stop-opacity=".0"/><stop offset=".35" stop-color="#1f5c3a" stop-opacity=".35"/><stop offset="1" stop-color="#0d2e1d" stop-opacity=".55"/></linearGradient>
+      <radialGradient id="xtr${id}"><stop offset="0" stop-color="#ffd58a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient></defs>
+      <path d="M100,26 L178,252 Q100,268 22,252 Z" fill="url(#xtg${id})"/><path class="xtwi" d="M100,26 L178,252 M100,26 L22,252"/>`;
+    const G = ['', '', ''], N = 96, turns = 6.5;
+    let back = '', wire = 'M100,34';
+    for (let i = 1; i <= N; i++) {
+      const t = i / N, r = 6 + 72 * t, a = t * turns * 6.283, x = 100 + r * Math.sin(a), y = 34 + 214 * t + r * .14 * Math.cos(a), z = Math.cos(a);
+      wire += ` L${x.toFixed(1)},${y.toFixed(1)}`;
+      const rr = (z > 0 ? 1.5 + .9 * z : 1.1 + .3 * (1 + z)).toFixed(2), c = i % 7 === 3 ? '#ffc46b' : '#fff1d0';
+      const dot = `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rr * 3.2).toFixed(1)}" class="xth"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}" fill="${c}" class="xtd"/>`;
+      if (z < -.2) back += dot; else G[i % 3] += dot;
+    }
+    svg += `<path class="xtwi" d="${wire}" style="opacity:.5"/><g class="xtb">${back}</g>` + G.map((g, k) => `<g class="xtl" style="animation-delay:-${k * 1.1}s">${g}</g>`).join('');
+    return svg + `<g class="xts"><circle cx="100" cy="24" r="11" fill="url(#xtr${id})" class="xth"/><path d="M100,8 L102.2,21.8 L116,24 L102.2,26.2 L100,40 L97.8,26.2 L84,24 L97.8,21.8 Z"/></g></svg>`;
+  }
+  /* Kleiner Baum im Dashboard: Wide in der Leiste unter den Reitern, Handy oben rechts im Begrüßungsfeld */
+  _xmasMini(where) { return this._xmasOn() ? `<div class="xt xtm ${where}" aria-hidden="true">${this._xmM || (this._xmM = this._xmasTree('m'))}</div>` : ''; }
+  /* Hängende Christbaumkugeln: [x in %, Fadenlänge px, Farbe] */
+  _xmasBaubles(L) {
+    const C = [['#b4232b', '#3f0a0e'], ['#d6a64b', '#4a3210'], ['#cfd6df', '#3b4452'], ['#1f6b4a', '#08261a']];
+    return L.map(([x, len, c], i) => `<div class="xb" style="left:${x}%;--l:${len}px;--k1:${C[c][0]};--k2:${C[c][1]};animation-delay:-${i * 1.7}s"><i></i><b></b></div>`).join('');
   }
   /* Lichterkette: s Girlanden-Bögen mit Durchhang sag (px); die Birnen sitzen genau auf der Kurve */
   _xmasGarland(s, sag) {
-    const C = ['#f87171', '#fbbf24', '#4ade80', '#93c5fd', '#fde68a'], per = 5, y0 = 3, bw = 1000 / s;
+    const C = ['#fff1d0', '#ffe2a8', '#fff1d0', '#ffc46b', '#fff1d0'], per = 6, y0 = 3, bw = 1000 / s;
     let path = `M0,${y0}`, bulbs = '';
     for (let k = 0; k < s; k++) path += ` Q${(k + .5) * bw},${y0 + 2 * sag} ${(k + 1) * bw},${y0}`;
     for (let k = 0, n = 0; k < s; k++) for (let j = 1; j <= per; j++, n++) {

@@ -157,7 +157,7 @@
     const pe = this._persons();
     if (first || !this._ambDrift || Date.now() - this._ambDrift > 6e4) { this._ambDrift = Date.now(); this._ambDx = Math.round((Math.random() - .5) * 60); this._ambDy = Math.round((Math.random() - .5) * 50); }
     const xm = this._xmasApply();
-    this._morph(this._amb_el, `${xm ? `<div class="xg">${this._xmGar || (this._xmGar = this._xmasGarland(5, 18))}</div>` : ''}<div class="ambin" style="transform:translate(${this._ambDx}px,${this._ambDy}px)"><div class="ambc big">${this._clockStr()}</div>
+    this._morph(this._amb_el, `${xm ? `<div class="xg">${this._xmGar || (this._xmGar = this._xmasGarland(5, 18))}</div><div class="xk">${this._xmK || (this._xmK = this._xmasBaubles([[9, 110, 0], [93, 150, 1]]))}</div><div class="xt${this._xmasLit() ? ' on' : ''}">${this._xmT || (this._xmT = this._xmasTree('a'))}</div>` : ''}<div class="ambin" style="transform:translate(${this._ambDx}px,${this._ambDy}px)"><div class="ambc big">${this._clockStr()}</div>
       <div class="ambd">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div>${xm ? this._xmasMsg() : ''}
       <div class="ambr"><div class="ambw">${wx(w.cond, 64)}<div><div class="ambt big">${de(w.temp)}<small>°C</small></div><div class="ambs">${COND[w.cond] || w.cond}</div></div></div>
       ${avg != null ? `<div class="ambw"><div class="ico">${ic('home', 34)}</div><div><div class="ambt big">${de(avg)}<small>°C</small></div><div class="ambs">innen Ø</div></div></div>` : ''}</div>

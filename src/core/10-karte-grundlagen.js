@@ -39,7 +39,7 @@ class HomeAurora extends HTMLElement {
   _build() {
     this.shadowRoot.innerHTML = `<style>${CSS}${CSS2}${CSS3}${CSS4}${CSSX}</style>
       <div class="app" data-tod="night">
-        <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><canvas class="fx"></canvas><div class="grain"></div><div class="xg"></div></div>
+        <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><canvas class="fx"></canvas><div class="grain"></div><div class="xk"></div><div class="xg"></div></div>
         <div class="shell"><nav></nav><main></main></div>
         <div class="ov"><div class="sheet"></div></div><div class="amb"></div><div class="toast"></div>
       </div>`;
