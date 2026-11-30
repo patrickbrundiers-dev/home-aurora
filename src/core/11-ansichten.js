@@ -28,7 +28,7 @@
     const AL = this._alerts();
     const BP = this._banPick(AL)[0], CH = AL.filter(a => a !== BP);
     return `${this._banner(AL)}${CH.length ? `<div class="alerts">${CH.map(a => this._alertHtml(a)).join('')}</div>` : ''}${this._quick()}<div class="bento">
-      <div class="c hero s8" style="--i:0"><div class="hl"><div><div class="hello">${this._greet()}</div><div class="clock big" id="clk">${this._clockStr()}</div>
+      <div class="c hero s8" style="--i:0">${WALL_UI ? '' : this._xmasMini('xtmh')}<div class="hl"><div><div class="hello">${this._greet()}</div><div class="clock big" id="clk">${this._clockStr()}</div>
         <div class="date">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div><div class="sum">${sentence}</div>${this._xmasMsg()}</div>
         <div class="pp" style="margin-top:20px">${this._persons()}</div></div>${this._rings()}</div>
       <div class="c wxh s4 tap" style="--i:1;--wglow:${this._wxGlow(w.cond)}" data-act="nav" data-v="weather">

@@ -27,4 +27,27 @@ const CSSX = `
 .amb.xmas{background:radial-gradient(70% 55% at 15% 105%,rgba(22,163,74,.2),transparent 70%),radial-gradient(70% 55% at 85% 105%,rgba(220,38,38,.2),transparent 70%),radial-gradient(120% 100% at 50% 0%,#141a2e,#04060c 70%)}
 .amb .xg{display:block;height:64px}.amb .xg i{width:9px;height:14px;margin-left:-4.5px;animation-duration:4.5s}
 .amb .xm{font-size:clamp(15px,2.2vw,20px);margin-top:0}.amb .xm .xc b{width:5px;height:14px}.amb .xm .xc b.on::after{width:5px}
+/* Geschmückter Baum (Leiste/Begrüßungsfeld, groß im Bildschirmschoner) und hängende Kugeln */
+.xt,.xk{display:none;position:absolute;pointer-events:none}
+.app.xmas .xk,.app.xmas .xt{display:block}
+.xtm{position:relative;flex:none;opacity:.95}
+.xtm.xtmn{width:58px;height:84px;margin:0 auto 10px}
+.xtm.xtmh{position:absolute;top:16px;right:16px;width:76px;height:110px;z-index:1}
+.app.xmas.light .xtm .xtwi{stroke:rgba(15,23,42,.2)}
+.xt svg{width:100%;height:100%;overflow:visible}
+.xt .xtwi{fill:none;stroke:rgba(255,255,255,.18);stroke-width:.8}
+.xt .xtl circle{fill:#4b5563}.xt .xtl .xth{opacity:0}
+.xt .xts path{fill:#a16207}.xt .xts .xth{fill:#fbbf24;opacity:0}
+.app.xlit .xt .xtl circle,.amb .xt.on .xtl circle{fill:var(--c)}
+.app.xlit .xt .xtl .xth,.amb .xt.on .xtl .xth{opacity:.35}
+.app.xlit .xt .xtl,.amb .xt.on .xtl{animation:xtw 3s ease-in-out infinite alternate}
+.app.xlit .xt .xts path,.amb .xt.on .xts path{fill:#fde68a}.app.xlit .xt .xts .xth,.amb .xt.on .xts .xth{opacity:.4}
+.xk{inset:0 0 auto 0;height:0}
+.xb{position:absolute;top:0;width:26px;margin-left:-13px;transform-origin:50% 0;animation:xsw 7s ease-in-out infinite alternate}
+.xb i{display:block;width:1px;height:var(--l);margin:0 auto;background:rgba(var(--wh),.22)}
+.xb b{display:block;position:relative;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9),var(--k1) 32%,var(--k2) 100%);opacity:.55;box-shadow:0 6px 18px -6px var(--k1)}
+.xb b::before{content:"";position:absolute;left:9px;top:-5px;width:8px;height:6px;border-radius:2px;background:#cbd5e1}
+@keyframes xsw{0%{transform:rotate(-4deg)}100%{transform:rotate(4deg)}}
+.amb .xt,.amb .xk{display:block}.app .amb .xt{left:1.5vw;right:auto;top:auto;bottom:0;height:min(46vh,370px);aspect-ratio:200/290;opacity:.5}
+.amb .xb b{opacity:.8}
 `;

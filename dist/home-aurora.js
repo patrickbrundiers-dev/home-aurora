@@ -85,6 +85,8 @@ const DEFAULTS = {
     },
   },
   theme: 'dark', ambient_after: 0, radarUrl: '',
+  // Weihnachts-Theme: die Lichterkette am Baum im Hintergrund leuchtet, solange dieser Schalter an ist (Automation „Weihnachtsdeko“)
+  xmasLights: 'switch.weihnachtsbeleuchtung',
   quick: [['builtin:goodnight', 'Gute Nacht', 'moon'], ['scene.wohnzimmer_wohnzimmer_tv_schauen', 'TV schauen', 'tv'], ['scene.wohnzimmer_gemutlich', 'Gemütlich', 'sofa'], ['scene.wohnzimmer_normal', 'Normal', 'bulb'], ['scene.wohnzimmer_essenszeit', 'Essenszeit', 'cook'], ['script.essen', 'Essen', 'cook']],
   // Einkaufsliste & Rezepte (HA-To-do-Listen); quick = Schnellknöpfe zum Eintragen
   shopping: { list: 'todo.einkaufsliste', recipes: 'todo.rezepte', quick: ['Milch', 'Brot', 'Eier', 'Butter', 'Käse', 'Obst', 'Gemüse', 'Kaffee', 'Toilettenpapier'] },
@@ -1656,6 +1658,29 @@ const CSSX = `
 .amb.xmas{background:radial-gradient(70% 55% at 15% 105%,rgba(22,163,74,.2),transparent 70%),radial-gradient(70% 55% at 85% 105%,rgba(220,38,38,.2),transparent 70%),radial-gradient(120% 100% at 50% 0%,#141a2e,#04060c 70%)}
 .amb .xg{display:block;height:64px}.amb .xg i{width:9px;height:14px;margin-left:-4.5px;animation-duration:4.5s}
 .amb .xm{font-size:clamp(15px,2.2vw,20px);margin-top:0}.amb .xm .xc b{width:5px;height:14px}.amb .xm .xc b.on::after{width:5px}
+/* Geschmückter Baum (Leiste/Begrüßungsfeld, groß im Bildschirmschoner) und hängende Kugeln */
+.xt,.xk{display:none;position:absolute;pointer-events:none}
+.app.xmas .xk,.app.xmas .xt{display:block}
+.xtm{position:relative;flex:none;opacity:.95}
+.xtm.xtmn{width:58px;height:84px;margin:0 auto 10px}
+.xtm.xtmh{position:absolute;top:16px;right:16px;width:76px;height:110px;z-index:1}
+.app.xmas.light .xtm .xtwi{stroke:rgba(15,23,42,.2)}
+.xt svg{width:100%;height:100%;overflow:visible}
+.xt .xtwi{fill:none;stroke:rgba(255,255,255,.18);stroke-width:.8}
+.xt .xtl circle{fill:#4b5563}.xt .xtl .xth{opacity:0}
+.xt .xts path{fill:#a16207}.xt .xts .xth{fill:#fbbf24;opacity:0}
+.app.xlit .xt .xtl circle,.amb .xt.on .xtl circle{fill:var(--c)}
+.app.xlit .xt .xtl .xth,.amb .xt.on .xtl .xth{opacity:.35}
+.app.xlit .xt .xtl,.amb .xt.on .xtl{animation:xtw 3s ease-in-out infinite alternate}
+.app.xlit .xt .xts path,.amb .xt.on .xts path{fill:#fde68a}.app.xlit .xt .xts .xth,.amb .xt.on .xts .xth{opacity:.4}
+.xk{inset:0 0 auto 0;height:0}
+.xb{position:absolute;top:0;width:26px;margin-left:-13px;transform-origin:50% 0;animation:xsw 7s ease-in-out infinite alternate}
+.xb i{display:block;width:1px;height:var(--l);margin:0 auto;background:rgba(var(--wh),.22)}
+.xb b{display:block;position:relative;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.9),var(--k1) 32%,var(--k2) 100%);opacity:.55;box-shadow:0 6px 18px -6px var(--k1)}
+.xb b::before{content:"";position:absolute;left:9px;top:-5px;width:8px;height:6px;border-radius:2px;background:#cbd5e1}
+@keyframes xsw{0%{transform:rotate(-4deg)}100%{transform:rotate(4deg)}}
+.amb .xt,.amb .xk{display:block}.app .amb .xt{left:1.5vw;right:auto;top:auto;bottom:0;height:min(46vh,370px);aspect-ratio:200/290;opacity:.5}
+.amb .xb b{opacity:.8}
 `;
 class HomeAurora extends HTMLElement {
   constructor() {
@@ -1698,7 +1723,7 @@ class HomeAurora extends HTMLElement {
   _build() {
     this.shadowRoot.innerHTML = `<style>${CSS}${CSS2}${CSS3}${CSS4}${CSSX}</style>
       <div class="app" data-tod="night">
-        <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><canvas class="fx"></canvas><div class="grain"></div><div class="xg"></div></div>
+        <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><canvas class="fx"></canvas><div class="grain"></div><div class="xk"></div><div class="xg"></div></div>
         <div class="shell"><nav></nav><main></main></div>
         <div class="ov"><div class="sheet"></div></div><div class="amb"></div><div class="toast"></div>
       </div>`;
@@ -2018,7 +2043,7 @@ class HomeAurora extends HTMLElement {
     const AL = this._alerts();
     const BP = this._banPick(AL)[0], CH = AL.filter(a => a !== BP);
     return `${this._banner(AL)}${CH.length ? `<div class="alerts">${CH.map(a => this._alertHtml(a)).join('')}</div>` : ''}${this._quick()}<div class="bento">
-      <div class="c hero s8" style="--i:0"><div class="hl"><div><div class="hello">${this._greet()}</div><div class="clock big" id="clk">${this._clockStr()}</div>
+      <div class="c hero s8" style="--i:0">${WALL_UI ? '' : this._xmasMini('xtmh')}<div class="hl"><div><div class="hello">${this._greet()}</div><div class="clock big" id="clk">${this._clockStr()}</div>
         <div class="date">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div><div class="sum">${sentence}</div>${this._xmasMsg()}</div>
         <div class="pp" style="margin-top:20px">${this._persons()}</div></div>${this._rings()}</div>
       <div class="c wxh s4 tap" style="--i:1;--wglow:${this._wxGlow(w.cond)}" data-act="nav" data-v="weather">
@@ -3129,7 +3154,7 @@ class HomeAurora extends HTMLElement {
     const pe = this._persons();
     if (first || !this._ambDrift || Date.now() - this._ambDrift > 6e4) { this._ambDrift = Date.now(); this._ambDx = Math.round((Math.random() - .5) * 60); this._ambDy = Math.round((Math.random() - .5) * 50); }
     const xm = this._xmasApply();
-    this._morph(this._amb_el, `${xm ? `<div class="xg">${this._xmGar || (this._xmGar = this._xmasGarland(5, 18))}</div>` : ''}<div class="ambin" style="transform:translate(${this._ambDx}px,${this._ambDy}px)"><div class="ambc big">${this._clockStr()}</div>
+    this._morph(this._amb_el, `${xm ? `<div class="xg">${this._xmGar || (this._xmGar = this._xmasGarland(5, 18))}</div><div class="xk">${this._xmK || (this._xmK = this._xmasBaubles([[9, 110, 0], [93, 150, 1]]))}</div><div class="xt${this._xmasLit() ? ' on' : ''}">${this._xmT || (this._xmT = this._xmasTree('a'))}</div>` : ''}<div class="ambin" style="transform:translate(${this._ambDx}px,${this._ambDy}px)"><div class="ambc big">${this._clockStr()}</div>
       <div class="ambd">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div>${xm ? this._xmasMsg() : ''}
       <div class="ambr"><div class="ambw">${wx(w.cond, 64)}<div><div class="ambt big">${de(w.temp)}<small>°C</small></div><div class="ambs">${COND[w.cond] || w.cond}</div></div></div>
       ${avg != null ? `<div class="ambw"><div class="ico">${ic('home', 34)}</div><div><div class="ambt big">${de(avg)}<small>°C</small></div><div class="ambs">innen Ø</div></div></div>` : ''}</div>
@@ -5644,8 +5669,43 @@ class HomeAurora extends HTMLElement {
     const on = this._xmasOn();
     if (this._app) this._app.classList.toggle('xmas', on);
     if (this._amb_el) this._amb_el.classList.toggle('xmas', on);
-    if (on && this._app) { const g = this._app.querySelector('.bg .xg'); if (g && !g.firstChild) g.innerHTML = this._xmasGarland(WALL_UI ? 6 : 3, 14); }
+    if (on && this._app) {
+      const g = this._app.querySelector('.bg .xg'); if (g && !g.firstChild) g.innerHTML = this._xmasGarland(WALL_UI ? 6 : 3, 14);
+      const k = this._app.querySelector('.bg .xk'); if (k && !k.firstChild) k.innerHTML = this._xmasBaubles(WALL_UI ? [[17, 120, 0], [41, 60, 1], [63, 150, 2], [86, 90, 3]] : [[12, 70, 0], [88, 110, 2]]);
+    }
+    this._app?.classList.toggle('xlit', this._xmasLit());
     return on;
+  }
+  /* Baum-Lichterkette: folgt dem Schalter der echten Weihnachtsbeleuchtung (xmasLights, Automation „Weihnachtsdeko“).
+     Gibt es den Schalter nicht, leuchtet sie immer. */
+  _xmasLit() { const e = this._c?.xmasLights, s = e && this._h && this._s(e); return !e || !s || s.state === 'on'; }
+  /* Geschmückter Baum (SVG): drei Ebenen, Stern, Kugeln und eine Lichterkette in vier Bögen */
+  _xmasTree(id) {
+    const T = [[100, 120, 22, 250], [100, 70, 40, 175], [100, 30, 55, 110]];
+    let svg = `<svg viewBox="0 0 200 290" aria-hidden="true"><defs><linearGradient id="xtg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8a4f"/><stop offset="1" stop-color="#0f3d22"/></linearGradient>
+      <radialGradient id="xtb${id}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+      <rect x="91" y="246" width="18" height="30" rx="3" fill="#5b3a22"/>`;
+    for (const [x, top, l, b] of T) svg += `<path d="M${x},${top} L${200 - l},${b} Q${x},${b + 12} ${l},${b} Z" fill="url(#xtg${id})"/>`;
+    const B = [[78, 100, '#ef4444'], [122, 92, '#fbbf24'], [64, 158, '#e5e7eb'], [112, 150, '#ef4444'], [140, 166, '#fbbf24'], [84, 132, '#fbbf24'], [46, 236, '#ef4444'], [92, 210, '#e5e7eb'], [132, 222, '#ef4444'], [158, 240, '#e5e7eb'], [70, 196, '#fbbf24']];
+    for (const [x, y, c] of B) svg += `<circle cx="${x}" cy="${y}" r="6.5" fill="${c}"/><circle cx="${x}" cy="${y}" r="6.5" fill="url(#xtb${id})"/>`;
+    const C = ['#fde68a', '#f87171', '#86efac', '#93c5fd', '#fbbf24'], S = [[92, 38], [142, 42], [190, 50], [232, 70]];
+    let n = 0;
+    for (const [y, hw] of S) {
+      const x1 = 100 - hw * .92, x2 = 100 + hw * .92, y1 = y - 10, y2 = y + 8, cx = 100, cy = y + 14;
+      svg += `<path class="xtwi" d="M${x1},${y1} Q${cx},${cy} ${x2},${y2}"/>`;
+      for (let j = 1; j <= 7; j++, n++) {
+        const t = j / 8, px = (1 - t) ** 2 * x1 + 2 * (1 - t) * t * cx + t * t * x2, py = (1 - t) ** 2 * y1 + 2 * (1 - t) * t * cy + t * t * y2;
+        svg += `<g class="xtl" style="--c:${C[n % C.length]};animation-delay:-${((n * 1.13) % 3).toFixed(2)}s"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6" class="xth"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.3"/></g>`;
+      }
+    }
+    return svg + `<g class="xts"><circle cx="100" cy="27" r="14" class="xth"/><path d="M100,13 L104,23 L115,24 L106.5,31 L109,42 L100,36 L91,42 L93.5,31 L85,24 L96,23 Z"/></g></svg>`;
+  }
+  /* Kleiner Baum im Dashboard: Wide in der Leiste unter den Reitern, Handy oben rechts im Begrüßungsfeld */
+  _xmasMini(where) { return this._xmasOn() ? `<div class="xt xtm ${where}" aria-hidden="true">${this._xmM || (this._xmM = this._xmasTree('m'))}</div>` : ''; }
+  /* Hängende Christbaumkugeln: [x in %, Fadenlänge px, Farbe] */
+  _xmasBaubles(L) {
+    const C = [['#ef4444', '#7f1d1d'], ['#fbbf24', '#92400e'], ['#e5e7eb', '#64748b'], ['#22c55e', '#14532d']];
+    return L.map(([x, len, c], i) => `<div class="xb" style="left:${x}%;--l:${len}px;--k1:${C[c][0]};--k2:${C[c][1]};animation-delay:-${i * 1.7}s"><i></i><b></b></div>`).join('');
   }
   /* Lichterkette: s Girlanden-Bögen mit Durchhang sag (px); die Birnen sitzen genau auf der Kurve */
   _xmasGarland(s, sag) {
@@ -5681,7 +5741,7 @@ class HomeAurora extends HTMLElement {
   /* ───────────── Rendern ───────────── */
   _navHtml() {
     return `<div class="logo"></div>${(WALL_UI && this._pzOn() && this._pzView() ? [...TABS, ['clean', 'Putzplan', 'broom']] : TABS).map(t => `<button class="nb ${this._v === t[0] ? 'on' : ''}" data-act="nav" data-v="${t[0]}">${ic(t[2], 24)}<span class="lab">${t[1]}</span></button>`).join('')}
-      <div class="sp"></div>${this._lockBtn()}<button class="nb gear" data-act="settings">${ic('cog', 24)}<span class="lab">Einstellungen</span></button>`;
+      <div class="sp"></div>${WALL_UI ? this._xmasMini('xtmn') : ''}${this._lockBtn()}<button class="nb gear" data-act="settings">${ic('cog', 24)}<span class="lab">Einstellungen</span></button>`;
   }
   /* Suchen über alle Entitäten (Lichter, Batterien, Putzplan) laufen pro Zeichenvorgang nur einmal: _memo merkt sich
      ihr Ergebnis, solange _render bzw. _renderSheet läuft, und vergisst es danach wieder. */
