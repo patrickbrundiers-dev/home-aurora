@@ -22,7 +22,7 @@ jobs:
   render:
     # Rendert beide Karten headless mit test/fixture-states.json (bereinigte Beispielzustände)
     # und schlägt fehl, wenn eine Ansicht oder ein Fenster leer bleibt oder einen JavaScript-Fehler wirft.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56 kann Chromium auf ubuntu-latest (26.04) nicht installieren
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
