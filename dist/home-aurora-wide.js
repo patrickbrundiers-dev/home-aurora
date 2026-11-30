@@ -1627,6 +1627,36 @@ input.rx-bar[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;borde
 .rwda{display:flex;gap:6px;min-width:0}.rwda .chb{width:auto;min-width:0}.rwda .chb.ok{flex:1}.rwdn{font-size:12.5px;color:var(--tx3);text-align:center;min-height:38px;display:grid;place-items:center}
 
 `;
+/* ───────────── Weihnachts-Theme (1. Advent bis 6. Januar) ─────────────
+   Nur wirksam, solange .app die Klasse xmas trägt (_xmasApply). Farben bleiben dezent: die Glas-Karten
+   und alle Texte behalten ihre Kontraste, nur Hintergrund, Logo, Lichterkette und ein Festtags-Hinweis ändern sich. */
+const CSSX = `
+.app.xmas[data-tod]{--b1:rgba(220,38,38,.34);--b2:rgba(22,163,74,.36);--b3:rgba(251,191,36,.26);--b4:rgba(190,24,93,.26)}
+.app.xmas[data-tod=night]{--bg0:#070b12}.app.xmas[data-tod=dusk]{--bg0:#120a14}.app.xmas[data-tod=day]{--bg0:#0a1420}
+.app.xmas.light[data-tod]{--bg0:#f3efe9;--b1:rgba(220,38,38,.14);--b2:rgba(22,163,74,.16);--b3:rgba(251,191,36,.18);--b4:rgba(190,24,93,.1)}
+/* Logo wird zur Christbaumkugel */
+.app.xmas .logo{background:conic-gradient(from 210deg,#ef4444,#fbbf24,#22c55e,#fbbf24,#ef4444);box-shadow:0 0 28px rgba(239,68,68,.45);animation:none}
+.app.xmas .logo::before{background:radial-gradient(circle at 35% 30%,#fff,#fca5a5 30%,#dc2626 62%,#7f1d1d)}
+/* Lichterkette oben (liegt hinter dem Inhalt) */
+.xg{position:absolute;top:0;left:0;right:0;height:40px;pointer-events:none;display:none}
+.app.xmas .xg{display:block}
+.xg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.xg path{fill:none;stroke:rgba(var(--wh),.22);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.xg i{position:absolute;width:7px;height:11px;margin-left:-3.5px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 6px 1px var(--c),0 0 16px 2px var(--c);opacity:.9;animation:xtw 3.2s ease-in-out infinite alternate}
+.xg i::before{content:"";position:absolute;left:1.5px;top:-3px;width:4px;height:4px;border-radius:1px;background:rgba(var(--wh),.35)}
+@keyframes xtw{0%{opacity:.95}100%{opacity:.35}}
+.app.xmas.light .xg i{box-shadow:0 0 5px var(--c)}
+/* Festtags-Hinweis unter dem Datum */
+.xm{display:inline-flex;align-items:center;gap:7px;margin-top:7px;font-size:13px;font-weight:500;color:#fcd34d;letter-spacing:.01em}
+.app.light .xm{color:#b45309}
+.xm .xc{display:inline-flex;gap:3px;align-items:flex-end}.xm .xc b{width:4px;height:11px;border-radius:2px;background:rgba(var(--wh),.22);position:relative}
+.xm .xc b.on{background:#fde68a}.xm .xc b.on::after{content:"";position:absolute;left:0;top:-6px;width:4px;height:5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#fb923c;box-shadow:0 0 6px #fbbf24}
+.app.light .xm .xc b{background:rgba(15,23,42,.18)}.app.light .xm .xc b.on{background:#f59e0b}
+/* Bildschirmschoner */
+.amb.xmas{background:radial-gradient(70% 55% at 15% 105%,rgba(22,163,74,.2),transparent 70%),radial-gradient(70% 55% at 85% 105%,rgba(220,38,38,.2),transparent 70%),radial-gradient(120% 100% at 50% 0%,#141a2e,#04060c 70%)}
+.amb .xg{display:block;height:64px}.amb .xg i{width:9px;height:14px;margin-left:-4.5px;animation-duration:4.5s}
+.amb .xm{font-size:clamp(15px,2.2vw,20px);margin-top:0}.amb .xm .xc b{width:5px;height:14px}.amb .xm .xc b.on::after{width:5px}
+`;
 class HomeAurora extends HTMLElement {
   constructor() {
     super();
@@ -1641,7 +1671,7 @@ class HomeAurora extends HTMLElement {
     const c = cfg || {};
     this._c = Object.assign({}, DEFAULTS, c, { outdoor: { ...DEFAULTS.outdoor, ...(c.outdoor || {}) }, stats: { ...DEFAULTS.stats, ...(c.stats || {}) }, extras: { ...DEFAULTS.extras, ...(c.extras || {}) }, bath: { ...DEFAULTS.bath, ...(c.bath || {}) }, station: { ...DEFAULTS.station, ...(c.station || {}) }, alerts: { ...DEFAULTS.alerts, ...(c.alerts || {}) }, plant: { ...DEFAULTS.plant, ...(c.plant || {}) }, printer: { ...DEFAULTS.printer, ...(c.printer || {}) }, power: { ...DEFAULTS.power, ...(c.power || {}) }, wasteNames: { ...DEFAULTS.wasteNames, ...(c.wasteNames || {}) }, shopping: { ...DEFAULTS.shopping, ...(c.shopping || {}) } });
     this._c.rooms = (this._c.rooms || []).map(r => ({ ...r })); // eigene Kopie: die Heizungserkennung ergänzt Räume
-    try { this._themePref = localStorage.getItem('home-aurora-theme'); this._ambPref = localStorage.getItem('home-aurora-amb'); this._nightPref = localStorage.getItem('home-aurora-ambnight'); this._fuPref = localStorage.getItem('home-aurora-fully'); this._pzvPref = localStorage.getItem('home-aurora-pzview'); this._pzsPref = localStorage.getItem('home-aurora-pzshow'); this._shsPref = localStorage.getItem('home-aurora-shopshow'); this._chsPref = localStorage.getItem('home-aurora-choshow'); } catch (e) { /* kein Speicher */ }
+    try { this._themePref = localStorage.getItem('home-aurora-theme'); this._ambPref = localStorage.getItem('home-aurora-amb'); this._nightPref = localStorage.getItem('home-aurora-ambnight'); this._fuPref = localStorage.getItem('home-aurora-fully'); this._pzvPref = localStorage.getItem('home-aurora-pzview'); this._pzsPref = localStorage.getItem('home-aurora-pzshow'); this._shsPref = localStorage.getItem('home-aurora-shopshow'); this._chsPref = localStorage.getItem('home-aurora-choshow'); this._xmPref = localStorage.getItem('home-aurora-xmas'); } catch (e) { /* kein Speicher */ }
     const w = new Set();
     const walk = o => { if (typeof o === 'string') { if (/^[a-z_]+\.[a-z0-9_]+$/.test(o)) w.add(o); } else if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') Object.values(o).forEach(walk); };
     walk(this._c);
@@ -1666,9 +1696,9 @@ class HomeAurora extends HTMLElement {
   }
 
   _build() {
-    this.shadowRoot.innerHTML = `<style>${CSS}${CSS2}${CSS3}${CSS4}</style>
+    this.shadowRoot.innerHTML = `<style>${CSS}${CSS2}${CSS3}${CSS4}${CSSX}</style>
       <div class="app" data-tod="night">
-        <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><canvas class="fx"></canvas><div class="grain"></div></div>
+        <div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><canvas class="fx"></canvas><div class="grain"></div><div class="xg"></div></div>
         <div class="shell"><nav></nav><main></main></div>
         <div class="ov"><div class="sheet"></div></div><div class="amb"></div><div class="toast"></div>
       </div>`;
@@ -1989,7 +2019,7 @@ class HomeAurora extends HTMLElement {
     const BP = this._banPick(AL)[0], CH = AL.filter(a => a !== BP);
     return `${this._banner(AL)}${CH.length ? `<div class="alerts">${CH.map(a => this._alertHtml(a)).join('')}</div>` : ''}${this._quick()}<div class="bento">
       <div class="c hero s8" style="--i:0"><div class="hl"><div><div class="hello">${this._greet()}</div><div class="clock big" id="clk">${this._clockStr()}</div>
-        <div class="date">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div><div class="sum">${sentence}</div></div>
+        <div class="date">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div><div class="sum">${sentence}</div>${this._xmasMsg()}</div>
         <div class="pp" style="margin-top:20px">${this._persons()}</div></div>${this._rings()}</div>
       <div class="c wxh s4 tap" style="--i:1;--wglow:${this._wxGlow(w.cond)}" data-act="nav" data-v="weather">
         <div class="wtop"><div><div class="wtemp big" data-count="${w.temp ?? 0}" data-d="1">${de(w.temp)}<small class="u">°C</small></div><div class="wcond">${COND[w.cond] || w.cond}</div></div>${wx(w.cond, 88)}</div>
@@ -2683,6 +2713,7 @@ class HomeAurora extends HTMLElement {
     const l = this._isLight(); this._light = l;
     WH = l ? '15,23,42' : '255,255,255'; FG = l ? '#334155' : '#fff';
     if (this._app) this._app.classList.toggle('light', l);
+    this._xmasApply();
   }
 
   /* ───────────── v5: Müll ───────────── */
@@ -2945,7 +2976,7 @@ class HomeAurora extends HTMLElement {
   _sSet() {
     const th = this._themePref || this._c.theme || 'dark', am = String(this._ambMin());
     const seg = (act, cur, items) => `<div class="seg wide">${items.map(x => `<button class="${cur === x[0] ? 'on' : ''}" data-act="${act}" data-m="${x[0]}">${x[1]}</button>`).join('')}</div>`;
-    return `<div class="grab"></div><div class="sh"><div class="ico">${ic('cog', 24)}</div><div><h2>Darstellung &amp; Modi</h2><p>Home Aurora v5.2 · Build pz48</p></div><button class="x" data-act="close">${ic('close', 20)}</button></div>
+    return `<div class="grab"></div><div class="sh"><div class="ico">${ic('cog', 24)}</div><div><h2>Darstellung &amp; Modi</h2><p>Home Aurora v5.2 · Build pz49</p></div><button class="x" data-act="close">${ic('close', 20)}</button></div>
       <div class="lab2">DESIGN</div>${seg('theme', th, [['dark', 'Dunkel'], ['light', 'Hell'], ['auto', 'Automatisch']])}
       <div class="card-note">„Automatisch“ folgt dem Dunkel-/Hellmodus deines Home-Assistant-Profils. Die Auswahl gilt nur für dieses Gerät.</div>
       ${WALL_UI ? `      <div class="lab2">WANDTABLET-MODUS</div>
@@ -2953,6 +2984,8 @@ class HomeAurora extends HTMLElement {
       <div class="card-note" style="margin-top:12px">Automatisch starten nach Inaktivität</div>${seg('ambafter', am, [['0', 'Aus'], ['2', '2 Min'], ['5', '5 Min'], ['10', '10 Min'], ['30', '30 Min']])}
       <div class="card-note" style="margin-top:12px">Nachts automatisch${this._nightCfg() ? ` (${this._nightCfg().from}–${this._nightCfg().to} Uhr, nach ${this._nightCfg().after} Min)` : ''}</div>${seg('ambnight', this._nightCfg() ? '1' : '0', [['1', 'An'], ['0', 'Aus']])}
       ` : ''}
+      <div class="lab2">WEIHNACHTEN</div>${seg('xmas', this._xmasPref(), [['auto', 'Automatisch'], ['1', 'Immer an'], ['0', 'Aus']])}
+      <div class="card-note">Automatisch vom 1. Advent bis Heilige Drei Könige (6. Januar)${this._xmasSeason() ? ', also gerade' : ''}: Lichterkette, leiser Schneefall, festliche Farben und Advents-Countdown. Gilt nur für dieses Gerät.</div>
       ${this._fullySet()}${this._tabletSet()}
       ${this._pzSum().T.length ? `<div class="lab2">PUTZPLAN</div>${seg('pzshow', this._pzOn() ? '1' : '0', [['1', 'Sichtbar'], ['0', 'Ausgeblendet']])}
       <div class="card-note">Ausgeblendet verschwinden die Karte „Heute putzen“${WALL_UI ? ' und der Reiter in der Leiste' : ' und der Eintrag im Alltag'}. Die Aufgaben in Home Assistant bleiben unverändert. Gilt nur für dieses Gerät.</div>
@@ -3095,8 +3128,9 @@ class HomeAurora extends HTMLElement {
     const temps = this._c.rooms.map(r => this._room(r).temp).filter(t => t != null), avg = temps.length ? temps.reduce((a, b) => a + b, 0) / temps.length : null;
     const pe = this._persons();
     if (first || !this._ambDrift || Date.now() - this._ambDrift > 6e4) { this._ambDrift = Date.now(); this._ambDx = Math.round((Math.random() - .5) * 60); this._ambDy = Math.round((Math.random() - .5) * 50); }
-    this._morph(this._amb_el, `<div class="ambin" style="transform:translate(${this._ambDx}px,${this._ambDy}px)"><div class="ambc big">${this._clockStr()}</div>
-      <div class="ambd">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+    const xm = this._xmasApply();
+    this._morph(this._amb_el, `${xm ? `<div class="xg">${this._xmGar || (this._xmGar = this._xmasGarland(5, 18))}</div>` : ''}<div class="ambin" style="transform:translate(${this._ambDx}px,${this._ambDy}px)"><div class="ambc big">${this._clockStr()}</div>
+      <div class="ambd">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div>${xm ? this._xmasMsg() : ''}
       <div class="ambr"><div class="ambw">${wx(w.cond, 64)}<div><div class="ambt big">${de(w.temp)}<small>°C</small></div><div class="ambs">${COND[w.cond] || w.cond}</div></div></div>
       ${avg != null ? `<div class="ambw"><div class="ico">${ic('home', 34)}</div><div><div class="ambt big">${de(avg)}<small>°C</small></div><div class="ambs">innen Ø</div></div></div>` : ''}</div>
       ${this._ambWx(w)}${this._ambMorning()}<div class="ambl">${this._ambChips()}</div>
@@ -5592,6 +5626,58 @@ class HomeAurora extends HTMLElement {
     return out.join('');
   }
   _facadeTxt(f) { return { n: 'Nord', no: 'Nordost', o: 'Ost', so: 'Südost', s: 'Süd', sw: 'Südwest', w: 'West', nw: 'Nordwest' }[String(f || '').toLowerCase()] || ''; }
+  /* ───────────── Weihnachts-Theme ─────────────
+     Läuft automatisch vom 1. Advent (beweglich: vierter Sonntag vor dem 25.12.) bis einschließlich 6. Januar.
+     Abschaltbar je Gerät in den Einstellungen (localStorage home-aurora-xmas) oder für alle per YAML `weihnachten: false`. */
+  _advent1(y) {
+    const xm = new Date(y, 11, 25), w = xm.getDay();
+    return new Date(y, 11, 25 - (w || 7) - 21);
+  }
+  _xmasSeason(d = new Date()) {
+    const t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    if (t.getMonth() === 0) return t.getDate() <= 6;
+    return t.getMonth() >= 10 && t >= this._advent1(t.getFullYear());
+  }
+  _xmasPref() { return this._xmPref === '0' || this._xmPref === '1' ? this._xmPref : (this._c?.weihnachten === false ? '0' : 'auto'); }
+  _xmasOn() { const p = this._xmasPref(); return p === '1' || (p === 'auto' && this._xmasSeason()); }
+  _xmasApply() {
+    const on = this._xmasOn();
+    if (this._app) this._app.classList.toggle('xmas', on);
+    if (this._amb_el) this._amb_el.classList.toggle('xmas', on);
+    if (on && this._app) { const g = this._app.querySelector('.bg .xg'); if (g && !g.firstChild) g.innerHTML = this._xmasGarland(WALL_UI ? 6 : 3, 14); }
+    return on;
+  }
+  /* Lichterkette: s Girlanden-Bögen mit Durchhang sag (px); die Birnen sitzen genau auf der Kurve */
+  _xmasGarland(s, sag) {
+    const C = ['#f87171', '#fbbf24', '#4ade80', '#93c5fd', '#fde68a'], per = 5, y0 = 3, bw = 1000 / s;
+    let path = `M0,${y0}`, bulbs = '';
+    for (let k = 0; k < s; k++) path += ` Q${(k + .5) * bw},${y0 + 2 * sag} ${(k + 1) * bw},${y0}`;
+    for (let k = 0, n = 0; k < s; k++) for (let j = 1; j <= per; j++, n++) {
+      const u = j / (per + 1), x = (k + u) / s * 100, y = y0 + 4 * sag * u * (1 - u);
+      bulbs += `<i style="left:${x.toFixed(2)}%;top:${(y + 1).toFixed(1)}px;--c:${C[n % C.length]};animation-delay:-${((n * 1.37) % 3.2).toFixed(2)}s"></i>`;
+    }
+    return `<svg viewBox="0 0 1000 40" preserveAspectRatio="none"><path d="${path}"/></svg>${bulbs}`;
+  }
+  /* Festtags-Hinweis: Adventssonntage, Countdown bis Heiligabend, Feiertage, Silvester, Neujahr, Dreikönig */
+  _xmasMsg(d = new Date()) {
+    if (!this._xmasOn()) return '';
+    const t = new Date(d.getFullYear(), d.getMonth(), d.getDate()), m = t.getMonth(), day = t.getDate();
+    let txt = '', lit = 0;
+    if (m === 10 || (m === 11 && day < 24)) {
+      const a1 = this._advent1(t.getFullYear()), wk = Math.floor(Math.round((t - a1) / 864e5) / 7);
+      lit = Math.max(0, Math.min(4, wk + 1));
+      const left = Math.round((new Date(t.getFullYear(), 11, 24) - t) / 864e5);
+      if (t < a1) txt = `Noch ${left} Tage bis Heiligabend`;
+      else if (t.getDay() === 0) txt = `Schönen ${lit}. Advent`;
+      else txt = left === 1 ? 'Morgen ist Heiligabend' : `Noch ${left} Tage bis Heiligabend`;
+    } else if (m === 11) {
+      txt = day === 24 ? 'Frohe Weihnachten · heute ist Heiligabend' : day <= 26 ? 'Frohe Weihnachten' : day === 31 ? 'Guten Rutsch ins neue Jahr' : 'Schöne Feiertage';
+    } else if (m === 0) {
+      txt = day === 6 ? 'Heilige Drei Könige' : 'Frohes neues Jahr';
+    } else txt = 'Frohe Festtage';
+    const cand = lit ? `<span class="xc" aria-hidden="true">${[0, 1, 2, 3].map(i => `<b class="${i < lit ? 'on' : ''}"></b>`).join('')}</span>` : `<span aria-hidden="true">${m === 0 && day < 6 || day === 31 ? '✨' : m === 0 ? '⭐' : '🎄'}</span>`;
+    return `<div class="xm">${cand}<span>${txt}</span></div>`;
+  }
   /* ───────────── Rendern ───────────── */
   _navHtml() {
     return `<div class="logo"></div>${(WALL_UI && this._pzOn() && this._pzView() ? [...TABS, ['clean', 'Putzplan', 'broom']] : TABS).map(t => `<button class="nb ${this._v === t[0] ? 'on' : ''}" data-act="nav" data-v="${t[0]}">${ic(t[2], 24)}<span class="lab">${t[1]}</span></button>`).join('')}
@@ -5862,6 +5948,7 @@ class HomeAurora extends HTMLElement {
       case 'theme': this._themePref = el.dataset.m; try { localStorage.setItem('home-aurora-theme', el.dataset.m); } catch (er) { /* ok */ } this._render(); break;
       case 'pzshow': this._pzsPref = el.dataset.m; try { localStorage.setItem('home-aurora-pzshow', el.dataset.m); } catch (er) { /* ok */ } if (el.dataset.m === '0' && this._v === 'clean') this._v = 'home'; this._sig = ''; this._render(); this._renderSheet(); break;
       case 'shopshow': this._shsPref = el.dataset.m; try { localStorage.setItem('home-aurora-shopshow', el.dataset.m); } catch (er) { /* ok */ } this._sig = ''; this._render(); this._renderSheet(); break;
+      case 'xmas': this._xmPref = el.dataset.m === 'auto' ? null : el.dataset.m; try { if (el.dataset.m === 'auto') localStorage.removeItem('home-aurora-xmas'); else localStorage.setItem('home-aurora-xmas', el.dataset.m); } catch (er) { /* ok */ } this._fx = { kind: '', p: [] }; this._sig = ''; this._render(); this._renderSheet(); break;
       case 'choshow': this._chsPref = el.dataset.m; try { localStorage.setItem('home-aurora-choshow', el.dataset.m); } catch (er) { /* ok */ } this._sig = ''; this._render(); this._renderSheet(); break;
       case 'pzview': this._pzvPref = el.dataset.m; try { localStorage.setItem('home-aurora-pzview', el.dataset.m); } catch (er) { /* ok */ } if (el.dataset.m === '0' && this._v === 'clean') this._v = 'home'; this._sig = ''; this._render(); this._renderSheet(); break;
       case 'ambnight': this._nightPref = el.dataset.m; try { localStorage.setItem('home-aurora-ambnight', el.dataset.m); } catch (er) { /* ok */ } this._renderSheet(); break;
@@ -5973,7 +6060,9 @@ class HomeAurora extends HTMLElement {
   _fxKind() {
     const c = this._val(this._c.weather), night = this._app.dataset.tod === 'night';
     let k = /rainy|pouring/.test(c || '') ? 'rain' : /snowy|hail/.test(c || '') ? 'snow' : (night || c === 'clear-night') ? 'stars' : 'motes';
-    if (this._light && k !== 'rain') k = 'none';
+    // Weihnachten: statt Glühpunkten und Sternen leiser Schneefall (echter Regen bleibt Regen)
+    if (this._xmasOn() && k !== 'rain') k = 'xsnow';
+    else if (this._light && k !== 'rain') k = 'none';
     if (k !== this._fx.kind) { this._fx = { kind: k, p: [] }; }
   }
   _fxStart() {
@@ -5990,12 +6079,13 @@ class HomeAurora extends HTMLElement {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       const f = this._fx, vh = Math.min(H, 1400);
       if (!f.p.length) {
-        const n = { rain: 130, snow: 80, stars: 70, motes: 26 }[f.kind] || 0;
+        const n = { rain: 130, snow: 80, xsnow: 60, stars: 70, motes: 26 }[f.kind] || 0;
         f.p = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * vh, v: .5 + Math.random(), r: Math.random(), a: Math.random() * 6.28 }));
       }
       for (const p of f.p) {
         if (f.kind === 'rain') { p.y += 9 * p.v * k; p.x -= 1.6 * p.v * k; if (p.y > vh) { p.y = -20; p.x = Math.random() * W; } ctx.strokeStyle = `rgba(147,197,253,${.12 + .2 * p.r})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 3, p.y + 14 * p.v); ctx.stroke(); }
         else if (f.kind === 'snow') { p.y += .7 * p.v * k; p.a += .01 * k; p.x += Math.sin(p.a) * .5 * k; if (p.y > vh) { p.y = -6; p.x = Math.random() * W; } ctx.fillStyle = `rgba(255,255,255,${.25 + .4 * p.r})`; ctx.beginPath(); ctx.arc(p.x, p.y, 1 + 2 * p.r, 0, 6.28); ctx.fill(); }
+        else if (f.kind === 'xsnow') { p.y += .45 * p.v * k; p.a += .008 * k; p.x += Math.sin(p.a) * .35 * k; if (p.y > vh) { p.y = -6; p.x = Math.random() * W; } ctx.fillStyle = this._light ? `rgba(100,116,139,${.18 + .25 * p.r})` : `rgba(255,250,240,${.18 + .35 * p.r})`; ctx.beginPath(); ctx.arc(p.x, p.y, .8 + 1.8 * p.r, 0, 6.28); ctx.fill(); }
         else if (f.kind === 'stars') { p.a += .02 * p.v * k; ctx.fillStyle = `rgba(255,255,255,${.1 + .5 * Math.abs(Math.sin(p.a))})`; ctx.beginPath(); ctx.arc(p.x, p.y * .6, .6 + 1.2 * p.r, 0, 6.28); ctx.fill(); }
         else { p.y -= .12 * p.v * k; p.x += Math.sin(p.a += .004 * k) * .15 * k; if (p.y < -10) { p.y = vh + 10; p.x = Math.random() * W; } const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 7 + 9 * p.r); g.addColorStop(0, `rgba(180,230,255,${.22 + .2 * p.r})`); g.addColorStop(1, 'rgba(180,230,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, 16, 0, 6.28); ctx.fill(); }
       }
@@ -6013,6 +6103,7 @@ const EDITOR_SCHEMA = [
   { name: 'putzplan', selector: { boolean: {} } },
   { name: 'putzplan_view', selector: { boolean: {} } },
   { name: 'einkauf', selector: { boolean: {} } },
+  { name: 'weihnachten', selector: { boolean: {} } },
   { name: 'weather', selector: { entity: { domain: 'weather' } } },
   { name: 'persons', selector: { entity: { domain: 'person', multiple: true } } },
   { name: 'radar', selector: { entity: { domain: 'camera' } } },
@@ -6020,7 +6111,7 @@ const EDITOR_SCHEMA = [
   { name: 'calendarDays', selector: { number: { min: 3, max: 60, mode: 'box' } } },
   { name: 'batteryLow', selector: { number: { min: 5, max: 50, mode: 'box', unit_of_measurement: '%' } } },
 ];
-const EDITOR_LABELS = { theme: 'Design', ambient_after: 'Wandtablet-Modus automatisch starten', weather: 'Wetter-Entität', persons: 'Personen', radar: 'Regenradar-Kamera', radarUrl: 'Adresse der eingebetteten Radar-Karte (optional, sonst WetterOnline für deinen Standort)', putzplan: 'Putzplan anzeigen', putzplan_view: 'Putzplan als eigene Ansicht öffnen (sonst als Fenster)', einkauf: 'Einkaufsliste & Rezepte anzeigen', calendarDays: 'Termine: Tage voraus', batteryLow: 'Batterie schwach ab' };
+const EDITOR_LABELS = { theme: 'Design', ambient_after: 'Wandtablet-Modus automatisch starten', weather: 'Wetter-Entität', persons: 'Personen', radar: 'Regenradar-Kamera', radarUrl: 'Adresse der eingebetteten Radar-Karte (optional, sonst WetterOnline für deinen Standort)', putzplan: 'Putzplan anzeigen', putzplan_view: 'Putzplan als eigene Ansicht öffnen (sonst als Fenster)', einkauf: 'Einkaufsliste & Rezepte anzeigen', weihnachten: 'Weihnachts-Design vom 1. Advent bis 6. Januar', calendarDays: 'Termine: Tage voraus', batteryLow: 'Batterie schwach ab' };
 class HomeAuroraEditor extends HTMLElement {
   setConfig(c) { this._c = c || {}; this._draw(); }
   set hass(h) { this._h = h; if (this._f) this._f.hass = h; }
@@ -6038,7 +6129,7 @@ class HomeAuroraEditor extends HTMLElement {
       note.textContent = 'Räume, Kalender, Drucker, Stromgeräte und Schnellaktionen stellst du im YAML-Editor ein (siehe Kommentare in home-aurora.js).';
       this.appendChild(this._f); this.appendChild(note);
     }
-    this._f.hass = this._h; this._f.schema = WALL_UI ? EDITOR_SCHEMA : EDITOR_SCHEMA.filter(s => s.name !== 'ambient_after'); this._f.data = { theme: 'dark', ambient_after: 0, putzplan: true, putzplan_view: true, einkauf: true, ...this._c };
+    this._f.hass = this._h; this._f.schema = WALL_UI ? EDITOR_SCHEMA : EDITOR_SCHEMA.filter(s => s.name !== 'ambient_after'); this._f.data = { theme: 'dark', ambient_after: 0, putzplan: true, putzplan_view: true, einkauf: true, weihnachten: true, ...this._c };
   }
 }
 /* ───────────── Home Aurora Wide: Querformat für Tablet & Desktop ───────────── */
@@ -6239,7 +6330,7 @@ class HomeAuroraWide extends HomeAurora {
       <div class="cols">
         <div class="col c1">
           <div class="c hero grow" style="--i:5"><div class="hl"><div><div class="hello">${this._greet()}</div><div class="clock big" id="clk">${this._clockStr()}</div>
-            <div class="date">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div><div class="sum">${sentence}</div></div>
+            <div class="date">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div><div class="sum">${sentence}</div>${this._xmasMsg()}</div>
             ${this._rings()}<div class="pp">${this._persons()}</div></div></div>
           ${pz0}
           ${alltag.length ? `<div class="c fix" style="--i:6"><div class="alt">${alltag.join('')}</div></div>` : ''}

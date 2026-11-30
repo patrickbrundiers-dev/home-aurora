@@ -218,8 +218,28 @@ for (const [vn, states] of VARIANTS) for (const t of TARGETS.filter((x) => !only
   await page.evaluate(() => { const el = window.__el; el._rcpSel = 'r1'; el._rcpServ = 6; el._renderSheet(); });
   await check('fenster rezept', () => window.__el.shadowRoot.querySelector('.sheet').textContent.trim().length);
   await page.evaluate(() => { const el = window.__el; el._shopTab = 'list'; el._rcpSel = null; el._rcpServ = 0; });
+  // Weihnachts-Theme: 1. Advent beweglich (2025: 30.11., 2026: 29.11., 2027: 28.11., 2022: 27.11., 2023: 3.12.), Ende 6. Januar
+  await check('weihnachten datum', () => {
+    const el = window.__el, f = (d) => d.toLocaleDateString('sv-SE');
+    const A = { 2022: '2022-11-27', 2023: '2023-12-03', 2025: '2025-11-30', 2026: '2026-11-29', 2027: '2027-11-28' };
+    for (const y in A) if (f(el._advent1(+y)) !== A[y]) throw new Error(`1. Advent ${y}: ${f(el._advent1(+y))}`);
+    const S = [['2026-11-28', false], ['2026-11-29', true], ['2026-12-31', true], ['2027-01-06', true], ['2027-01-07', false], ['2026-07-01', false]];
+    for (const [d, w] of S) if (el._xmasSeason(new Date(d + 'T12:00:00')) !== w) throw new Error(`Saison ${d}`);
+    const old = el._xmPref; el._xmPref = '1';
+    const M = [['2026-11-29', 'Schönen 1. Advent'], ['2026-11-30', 'Noch 24 Tage'], ['2026-12-23', 'Morgen ist Heiligabend'], ['2026-12-24', 'Heiligabend'], ['2026-12-31', 'Guten Rutsch'], ['2027-01-06', 'Drei Könige']];
+    const out = M.map(([d, w]) => { const h = el._xmasMsg(new Date(d + 'T12:00:00')); if (!h.includes(w)) throw new Error(`Text ${d}: ${h}`); return h; }).join('');
+    el._xmPref = old; return out.length;
+  });
+  for (const [m, on] of [['1', true], ['0', false]]) {
+    await check(`weihnachten ${on ? 'an' : 'aus'}`, ([m, on]) => {
+      const el = window.__el; el._closeSheet(); el._v = 'home'; el._xmPref = m; el._sig = ''; el._render();
+      const r = el.shadowRoot, ok = r.querySelector('.app').classList.contains('xmas') === on && !!r.querySelector('main .xm') === on && (r.querySelectorAll('.bg .xg i').length > 0 || !on);
+      return ok ? r.querySelector('main').textContent.trim().length : 0;
+    }, [m, on]);
+  }
+  await page.evaluate(() => { const el = window.__el; el._xmPref = null; el._sig = ''; el._render(); });
   if (t.tag.endsWith('wide')) {
-    await check('bildschirmschoner', () => { const el = window.__el; el._closeSheet(); el._v = 'home'; el._render(); el._mornForce = true; el._ambOn(); return el.shadowRoot.querySelector('.amb').textContent.trim().length; });
+    await check('bildschirmschoner', () => { const el = window.__el; el._closeSheet(); el._v = 'home'; el._render(); el._mornForce = true; el._ambOn(); el._amb_el.style.animation = 'none'; return el.shadowRoot.querySelector('.amb').textContent.trim().length; });
     await page.evaluate(() => window.__el._ambOff(true));
   }
 

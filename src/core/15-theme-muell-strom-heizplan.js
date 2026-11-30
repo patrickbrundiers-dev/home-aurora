@@ -9,6 +9,7 @@
     const l = this._isLight(); this._light = l;
     WH = l ? '15,23,42' : '255,255,255'; FG = l ? '#334155' : '#fff';
     if (this._app) this._app.classList.toggle('light', l);
+    this._xmasApply();
   }
 
   /* ───────────── v5: Müll ───────────── */
