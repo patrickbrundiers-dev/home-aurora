@@ -36,6 +36,17 @@ const DEFAULTS = {
   morning: { from: '05:30', to: '09:30', shift: [{ name: 'Jenny', cal: 'calendar.dienstplan_jenny_dienstplan' }], extra: [{ name: 'Nele', schedule: 'schedule.nele_schultag', label: 'Schule' }, { name: 'Lisa', schedule: 'schedule.lisa_schultag', label: 'Kindergarten' }] },
   kidScript: 'script.kinderhandy_aktion',
   kidphones: [{ name: 'Leonie', title: 'Leonies Handy', lock: 'switch.redmi', b15: 'button.redmi_15min', b30: 'button.redmi_30min', b60: 'button.redmi_60min', reset: 'button.redmi_reset_bonus', ring: 'button.redmi_ring', used: 'sensor.redmi_daily_screen_time', bonus: 'sensor.redmi_active_bonus', next: 'sensor.redmi_next_restriction', limit: 'sensor.redmi_daily_limit', bed: 'binary_sensor.redmi_bedtime_active', school: 'binary_sensor.redmi_school_time_active', reached: 'binary_sensor.redmi_daily_limit_reached', schoolFree: 'input_boolean.leonie_schule_heute_frei', schoolWin: 'input_text.leonie_schulzeit_original_heute' }],
+  // pz52: Neue Infos. nina.match = Teil der Entitäts-ID der NINA-Sensoren; backup = eingebaute Backup-Integration + HA Housekeeper;
+  // filters = Filteranzeigen (pct = Restlebensdauer %, flag = „reinigen“-Sensor, reset = Knopf); familylink = Kinder ohne Sperr-Schalter (nur Anzeige);
+  // proximity.zone = Präfix der Proximity-Sensoren (sensor.<zone>_entfernung_von_<vorname>)
+  nina: { match: 'delbruck_stadt_paderborn' },
+  backup: { last: 'sensor.backup_last_successful_automatic_backup', next: 'sensor.backup_next_scheduled_automatic_backup', attempt: 'sensor.backup_last_attempted_automatic_backup', state: 'sensor.backup_backup_manager_state', size: 'sensor.backup_grosse_des_letzten_erfolgreichen_automatischen_backups', guard: 'sensor.ha_housekeeper_backup_schutz', maxHours: 50 },
+  filters: [
+    { name: 'Luftreiniger Schlafzimmer', pct: 'sensor.core_200s_series_restlebensdauer_des_filters', reset: 'button.schlafzimmer_core_200s_series_filter_zurucksetzen' },
+    { name: 'Luftentfeuchter Wintergarten', flag: 'binary_sensor.wintergarten_luftentfeuchter_filterreinigung' },
+  ],
+  familylink: [{ name: 'Nele', title: 'Neles Handy', used: 'sensor.nele_family_link_nele_daily_screen_time', limitOn: 'switch.nele_family_link_nele_daily_limit', filter: 'select.nele_family_link_nele_web_filter', limits: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].map(d => `number.nele_family_link_${d}_limit`) }],
+  proximity: { zone: 'home' },
   unlock: { entity: 'input_boolean.tablet_entsperrt', pin: 'input_text.tablet_pin', code: '' },
   alerts: { now: 'sensor.stadt_delbruck_aktuelle_warnstufe', pre: 'sensor.stadt_delbruck_vorwarnstufe', washer: { name: 'Waschmaschine', state: 'sensor.waschmaschine_zustand', pct: 'sensor.waschmaschine_fortschritt', left: 'sensor.waschmaschine_verbleibende_zeit', unload: 'button.badezimmer_waschmaschine_als_entladen_markieren' } },
   calendars: [

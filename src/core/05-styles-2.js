@@ -561,4 +561,10 @@ input.rx-bar[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;borde
 .rwd .chb{justify-content:center;width:100%}.rwd .chb.arm{background:rgba(251,191,36,.3);border-color:#fbbf24;color:#fde68a}
 .rwda{display:flex;gap:6px;min-width:0}.rwda .chb{width:auto;min-width:0}.rwda .chb.ok{flex:1}.rwdn{font-size:12.5px;color:var(--tx3);text-align:center;min-height:38px;display:grid;place-items:center}
 
+/* pz52: NINA-Warnungen, Filter, Family Link */
+.nina{border-radius:18px;padding:14px 16px;margin-bottom:10px;border:1px solid var(--line);background:rgba(var(--wh),.05)}.nina.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}.nina.bad{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.1)}
+.ninah{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:15px}.nina.warn .ninah svg{color:#fbbf24}.nina.bad .ninah svg{color:#fb7185}.ninar{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--tx2)}
+.ninal{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none}
+.fltb{height:5px;border-radius:99px;background:rgba(var(--wh),.1);margin-top:6px;overflow:hidden;max-width:220px}.fltb u{display:block;height:100%;border-radius:99px}.vst .fltb{max-width:none;margin-top:8px}
+.fld{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.fld div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:12px;background:rgba(var(--wh),.05);font-size:12.5px}.fld b{font-size:11px;color:var(--tx3);font-weight:600}.fld .td{background:rgba(94,234,212,.12);outline:1px solid rgba(94,234,212,.4)}.fld .td b{color:var(--acc)}
 `;

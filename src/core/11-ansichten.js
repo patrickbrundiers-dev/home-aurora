@@ -12,7 +12,7 @@
     { const sr = this._shopRow(); if (sr) xr.splice(Math.min(xr.length, 1), 0, sr); }
     { const cr = this._choRow(); if (cr) xr.splice(Math.min(xr.length, 1), 0, cr); }
     xr.splice(Math.min(xr.length, 2), 0, ...this._cleanRows());
-    xr.push(...this._kidRows());
+    xr.push(...this._kidRows(), ...this._flRows());
     { const mr = this._musicRow(); if (mr) xr.push(mr); }
     if (this._s(ex.winter)) xr.push(`<button class="xr" data-act="more" data-e="${ex.winter}"><div class="ico">${ic(this._val(ex.winter) === 'on' ? 'thermo' : 'sun', 19)}</div><div><div class="t">Heizmodus</div><div class="s">${this._val(ex.winter) === 'on' ? 'Wintermodus aktiv' : 'Sommerbetrieb'}</div></div></button>`);
     const sa = this._s(c.sun)?.attributes, sUp = this._val(c.sun) === 'above_horizon';

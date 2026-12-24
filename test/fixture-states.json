@@ -809,7 +809,7 @@
 "sync"
 ],
 "friendly_name": "Gr Bad",
-"group_offset": 0.0,
+"group_offset": 0,
 "hvac_action": "heating",
 "hvac_modes": [
 "off",
@@ -818,20 +818,20 @@
 ],
 "last_active_hvac_mode": "heat",
 "main_switch_entity_id": "switch.gr_bad",
-"max_temp": 35.0,
+"max_temp": 35,
 "member_divergence": {},
 "member_entities": [
 "climate.grosses_badezimmer_v",
 "climate.grosses_badezimmer_h"
 ],
-"min_temp": 5.0,
+"min_temp": 5,
 "offset_entity_id": "number.gr_bad_gruppen_offset",
 "supported_features": 385,
 "target_state": {
 "hvac_mode": "heat",
-"temperature": 35.0
+"temperature": 35
 },
-"target_temp_step": 1.0,
+"target_temp_step": 1,
 "temperature": 35,
 "total_member_count": 2
 },
@@ -851,8 +851,8 @@
 "off",
 "heat"
 ],
-"max_temp": 30.0,
-"min_temp": 5.0,
+"max_temp": 30,
+"min_temp": 5,
 "preset_mode": "manual",
 "preset_modes": [
 "none",
@@ -880,8 +880,8 @@
 "off",
 "heat"
 ],
-"max_temp": 30.0,
-"min_temp": 5.0,
+"max_temp": 30,
+"min_temp": 5,
 "preset_mode": "manual",
 "preset_modes": [
 "none",
@@ -925,10 +925,10 @@
 ],
 "last_change": "2026-10-10T18:18:29.144082+02:00",
 "main_mode": "heat",
-"max_temp": 30.0,
-"min_temp": 5.0,
+"max_temp": 30,
+"min_temp": 5,
 "next_valve_maintenance": "2026-10-15T00:20:11.489244+02:00",
-"off_temperature": 17.0,
+"off_temperature": 17,
 "preset_mode": "none",
 "preset_modes": [
 "none",
@@ -945,7 +945,7 @@
 "supported_features": 401,
 "target_temp_step": 0.5,
 "temp_slope_K_min": -0.0012,
-"temperature": 18.0,
+"temperature": 18,
 "tolerance": 0.5,
 "unavailable_sensors": [],
 "window_open": false
@@ -984,7 +984,7 @@
 "sync"
 ],
 "friendly_name": "Große Kinderzimmer HZ",
-"group_offset": 0.0,
+"group_offset": 0,
 "hvac_modes": [
 "off",
 "heat"
@@ -994,13 +994,13 @@
 "last_entity": "climate.grosse_kinderzimmer_hz",
 "last_source": "group",
 "main_switch_entity_id": "switch.grosse_kinderzimmer_hz",
-"max_temp": 30.0,
+"max_temp": 30,
 "member_divergence": {},
 "member_entities": [
 "climate.gr_kinderzimmer_1_hz",
 "climate.gr_kinderzimmer_2_hz"
 ],
-"min_temp": 5.0,
+"min_temp": 5,
 "offset_entity_id": "number.grosse_kinderzimmer_hz_gruppen_offset",
 "preset_mode": "manual",
 "preset_modes": [
@@ -1029,7 +1029,7 @@
 },
 "climate.grosses_badezimmer_h": {
 "attributes": {
-"current_temperature": 18.0,
+"current_temperature": 18,
 "friendly_name": "Großes Badezimmer h",
 "hvac_action": "heating",
 "hvac_modes": [
@@ -1037,40 +1037,16 @@
 "heat",
 "off"
 ],
-"max_temp": 35.0,
-"min_temp": 5.0,
+"max_temp": 35,
+"min_temp": 5,
 "supported_features": 385,
-"target_temp_step": 1.0,
-"temperature": 35.0
+"target_temp_step": 1,
+"temperature": 35
 },
 "context": {
 "id": "fixture"
 },
 "entity_id": "climate.grosses_badezimmer_h",
-"last_changed": "2026-01-01T12:00:00+00:00",
-"last_updated": "2026-01-01T12:00:00+00:00",
-"state": "heat"
-},
-"climate.grosses_badezimmer_v": {
-"attributes": {
-"current_temperature": 18.0,
-"friendly_name": "Großes Badezimmer v",
-"hvac_action": "heating",
-"hvac_modes": [
-"auto",
-"heat",
-"off"
-],
-"max_temp": 35.0,
-"min_temp": 5.0,
-"supported_features": 385,
-"target_temp_step": 1.0,
-"temperature": 35.0
-},
-"context": {
-"id": "fixture"
-},
-"entity_id": "climate.grosses_badezimmer_v",
 "last_changed": "2026-01-01T12:00:00+00:00",
 "last_updated": "2026-01-01T12:00:00+00:00",
 "state": "heat"
@@ -1099,10 +1075,10 @@
 ],
 "last_change": "2026-10-10T18:18:29.153990+02:00",
 "main_mode": "off",
-"max_temp": 35.0,
-"min_temp": 5.0,
+"max_temp": 35,
+"min_temp": 5,
 "next_valve_maintenance": "2026-10-13T08:20:11.573691+02:00",
-"off_temperature": 17.0,
+"off_temperature": 17,
 "preset_mode": "none",
 "preset_modes": [
 "none",
@@ -1117,9 +1093,9 @@
 "preset_temperature": null,
 "saved_temperature": null,
 "supported_features": 401,
-"target_temp_step": 1.0,
+"target_temp_step": 1,
 "temp_slope_K_min": -0.0008,
-"temperature": 22.0,
+"temperature": 22,
 "tolerance": 0.5,
 "unavailable_sensors": [],
 "window_open": false
@@ -1140,8 +1116,8 @@
 "off",
 "heat"
 ],
-"max_temp": 30.0,
-"min_temp": 5.0,
+"max_temp": 30,
+"min_temp": 5,
 "preset_mode": "manual",
 "preset_modes": [
 "none",
@@ -1151,7 +1127,7 @@
 ],
 "supported_features": 401,
 "target_temp_step": 0.5,
-"temperature": 17.0
+"temperature": 17
 },
 "context": {
 "id": "fixture"
@@ -1185,10 +1161,10 @@
 ],
 "last_change": "2026-10-10T18:18:29.140711+02:00",
 "main_mode": "heat",
-"max_temp": 30.0,
-"min_temp": 5.0,
+"max_temp": 30,
+"min_temp": 5,
 "next_valve_maintenance": "2026-10-15T16:20:11.446958+02:00",
-"off_temperature": 17.0,
+"off_temperature": 17,
 "preset_mode": "none",
 "preset_modes": [
 "none",
@@ -1205,7 +1181,7 @@
 "supported_features": 401,
 "target_temp_step": 0.5,
 "temp_slope_K_min": -0.0001,
-"temperature": 18.0,
+"temperature": 18,
 "tolerance": 0.5,
 "unavailable_sensors": [],
 "window_open": false
@@ -1220,64 +1196,7 @@
 },
 "climate.leonie_hz": {
 "attributes": {
-"batteries": "{\"sensor.leonie_temp_temperature\": {\"battery\": \"100\", \"battery_id\": \"sensor.leonie_temp_battery\"}, \"sensor.leonie_temp_humidity\": {\"battery\": \"100\", \"battery_id\": \"sensor.leonie_temp_battery\"}, \"climate.leonie_hz\": {\"battery\": \"off\", \"battery_id\": \"binary_sensor.leonie_hz_battery_low\"}, \"sensor.hp2550a_pro_v1_9_3_outdoor_temperature\": {\"battery\": \"off\", \"battery_id\": \"binary_sensor.hp2550a_pro_v1_9_3_wh65_battery\"}}",
-"bt_preset_cool_temperature": null,
-"bt_preset_cool_temperatures": "{\"none\": 24.0, \"away\": 28.0, \"boost\": 28.0, \"comfort\": 24.0, \"eco\": 27.0, \"home\": 24.0, \"sleep\": 22.0, \"activity\": 23.0}",
-"bt_preset_heat_temperatures": "{\"none\": 18.0, \"away\": 16.0, \"boost\": 24.0, \"comfort\": 21.0, \"eco\": 19.0, \"home\": 20.0, \"sleep\": 18.0, \"activity\": 22.0}",
-"call_for_heat": true,
-"current_humidity": 64.0,
-"current_temperature": 18.5,
-"degraded_mode": false,
-"door_open": false,
-"errors": "[]",
-"external_temp_ema": 18.52,
-"friendly_name": "Leonie BT",
-"heat_loss": 0.02387,
-"heating_power": 0.0097,
-"heating_power_norm": null,
-"hvac_action": "idle",
-"hvac_modes": [
-"heat",
-"off"
-],
-"last_change": "2026-10-10T18:18:29.150060+02:00",
-"main_mode": "heat",
-"max_temp": 35.0,
-"min_temp": 5.0,
-"next_valve_maintenance": "2026-10-14T10:20:11.622516+02:00",
-"off_temperature": 17.0,
-"preset_mode": "none",
-"preset_modes": [
-"none",
-"away",
-"boost",
-"sleep",
-"comfort",
-"eco",
-"activity",
-"home"
-],
-"preset_temperature": null,
-"saved_temperature": null,
-"supported_features": 401,
-"target_temp_step": 1.0,
-"temp_slope_K_min": -0.0045,
-"temperature": 18.0,
-"tolerance": 1.0,
-"unavailable_sensors": [],
-"window_open": false
-},
-"context": {
-"id": "fixture"
-},
-"entity_id": "climate.leonie_hz",
-"last_changed": "2026-01-01T12:00:00+00:00",
-"last_updated": "2026-01-01T12:00:00+00:00",
-"state": "heat"
-},
-"climate.leonie_hz": {
-"attributes": {
-"current_temperature": 14.0,
+"current_temperature": 14,
 "friendly_name": "Leonie HZ",
 "hvac_action": "heating",
 "hvac_modes": [
@@ -1285,45 +1204,16 @@
 "heat",
 "off"
 ],
-"max_temp": 35.0,
-"min_temp": 5.0,
+"max_temp": 35,
+"min_temp": 5,
 "supported_features": 385,
-"target_temp_step": 1.0,
-"temperature": 13.0
+"target_temp_step": 1,
+"temperature": 13
 },
 "context": {
 "id": "fixture"
 },
 "entity_id": "climate.leonie_hz",
-"last_changed": "2026-01-01T12:00:00+00:00",
-"last_updated": "2026-01-01T12:00:00+00:00",
-"state": "heat"
-},
-"climate.schlafzimmer": {
-"attributes": {
-"current_temperature": 18.7,
-"friendly_name": "Schlafzimmer Heizung",
-"hvac_modes": [
-"off",
-"heat"
-],
-"max_temp": 30.0,
-"min_temp": 5.0,
-"preset_mode": "manual",
-"preset_modes": [
-"none",
-"manual",
-"away",
-"auto"
-],
-"supported_features": 401,
-"target_temp_step": 0.5,
-"temperature": 18.0
-},
-"context": {
-"id": "fixture"
-},
-"entity_id": "climate.schlafzimmer",
 "last_changed": "2026-01-01T12:00:00+00:00",
 "last_updated": "2026-01-01T12:00:00+00:00",
 "state": "heat"
@@ -1352,10 +1242,10 @@
 ],
 "last_change": "2026-10-10T18:18:29.132485+02:00",
 "main_mode": "heat",
-"max_temp": 30.0,
-"min_temp": 5.0,
+"max_temp": 30,
+"min_temp": 5,
 "next_valve_maintenance": "2026-10-14T17:20:11.402030+02:00",
-"off_temperature": 17.0,
+"off_temperature": 17,
 "preset_mode": "none",
 "preset_modes": [
 "none",
@@ -1372,7 +1262,7 @@
 "supported_features": 401,
 "target_temp_step": 0.5,
 "temp_slope_K_min": -0.0002,
-"temperature": 20.0,
+"temperature": 20,
 "tolerance": 0.5,
 "unavailable_sensors": [],
 "window_open": false
@@ -1432,7 +1322,7 @@
 "sync"
 ],
 "friendly_name": "Wohnzimmer Heizung ",
-"group_offset": 0.0,
+"group_offset": 0,
 "hvac_modes": [
 "off",
 "heat"
@@ -1442,14 +1332,14 @@
 "last_entity": "climate.wohnzimmer_heizung",
 "last_source": "group",
 "main_switch_entity_id": "switch.wohnzimmer_heizung",
-"max_temp": 30.0,
+"max_temp": 30,
 "member_divergence": {},
 "member_entities": [
 "climate.wohnzimmer_esstisch",
 "climate.wohnzimmer_hinter_sofa",
 "climate.wohnzimmer_wintergarten"
 ],
-"min_temp": 5.0,
+"min_temp": 5,
 "offset_entity_id": "number.wohnzimmer_heizung_gruppen_offset",
 "preset_mode": "manual",
 "preset_modes": [
@@ -1568,7 +1458,7 @@
 "minute": 23,
 "month": 10,
 "second": 52,
-"timestamp": 1791224632.0,
+"timestamp": 1791224632,
 "year": 2026
 },
 "context": {
@@ -1586,7 +1476,7 @@
 "icon": "mdi:power-plug-outline",
 "initial": null,
 "max": 0.5,
-"min": 0.0,
+"min": 0,
 "mode": "box",
 "step": 0.01,
 "unit_of_measurement": "€/kwh"
@@ -1873,7 +1763,7 @@
 "color_mode": "hs",
 "friendly_name": "Tv Ecke",
 "hs_color": [
-27.0,
+27,
 49.3
 ],
 "rgb_color": [
@@ -2083,7 +1973,7 @@
 "repeat": "off",
 "shuffle": false,
 "supported_features": 8320575,
-"volume_level": 1.0
+"volume_level": 1
 },
 "context": {
 "id": "fixture"
@@ -2392,7 +2282,7 @@
 "friendly_name": "Google TV",
 "is_volume_muted": false,
 "supported_features": 153529,
-"volume_level": 1.0
+"volume_level": 1
 },
 "context": {
 "id": "fixture"
@@ -2434,7 +2324,7 @@
 "repeat": "off",
 "shuffle": false,
 "supported_features": 8320575,
-"volume_level": 1.0
+"volume_level": 1
 },
 "context": {
 "id": "fixture"
@@ -3407,7 +3297,7 @@
 "sensor.draussen_absolute_luftfeuchtigkeit": {
 "attributes": {
 "friendly_name": "Draußen  Absolute Luftfeuchtigkeit",
-"humidity": 89.0,
+"humidity": 89,
 "icon": "mdi:water",
 "state_class": "measurement",
 "temperature": 9.6,
@@ -3424,7 +3314,7 @@
 "sensor.draussen_enthalpie_feuchter_luft": {
 "attributes": {
 "friendly_name": "Draußen  Enthalpie feuchter Luft",
-"humidity": 89.0,
+"humidity": 89,
 "icon": "mdi:water-circle",
 "state_class": "measurement",
 "temperature": 9.6,
@@ -3443,7 +3333,7 @@
 "device_class": "enum",
 "friendly_name": "Draußen  Frostgefahr",
 "frost_point": 6.678459988949157,
-"humidity": 89.0,
+"humidity": 89,
 "icon": "mdi:snowflake-alert",
 "options": [
 "no_risk",
@@ -3465,7 +3355,7 @@
 "attributes": {
 "device_class": "temperature",
 "friendly_name": "Draußen  Frostpunkt",
-"humidity": 89.0,
+"humidity": 89,
 "icon": "mdi:snowflake-thermometer",
 "state_class": "measurement",
 "temperature": 9.6,
@@ -3483,7 +3373,7 @@
 "attributes": {
 "device_class": "temperature",
 "friendly_name": "Draußen  Hitzeindex",
-"humidity": 89.0,
+"humidity": 89,
 "icon": "mdi:sun-thermometer",
 "state_class": "measurement",
 "temperature": 9.6,
@@ -3501,7 +3391,7 @@
 "attributes": {
 "device_class": "temperature",
 "friendly_name": "Draußen  Humidex",
-"humidity": 89.0,
+"humidity": 89,
 "icon": "mdi:sun-thermometer",
 "state_class": "measurement",
 "temperature": 9.6,
@@ -3520,7 +3410,7 @@
 "device_class": "enum",
 "friendly_name": "Draußen  Humidex gefühlt",
 "humidex": 9.96148438088552,
-"humidity": 89.0,
+"humidity": 89,
 "icon": "mdi:sun-thermometer",
 "options": [
 "comfortable",
@@ -3544,7 +3434,7 @@
 "attributes": {
 "device_class": "enum",
 "friendly_name": "Draußen  Sommer Simmer gefühlt",
-"humidity": 89.0,
+"humidity": 89,
 "icon": "mdi:sun-thermometer",
 "options": [
 "cool",
@@ -3572,7 +3462,7 @@
 "attributes": {
 "device_class": "temperature",
 "friendly_name": "Draußen  Sommer Simmer Index",
-"humidity": 89.0,
+"humidity": 89,
 "icon": "mdi:sun-thermometer",
 "state_class": "measurement",
 "temperature": 9.6,
@@ -3591,7 +3481,7 @@
 "device_class": "enum",
 "dew_point": 7.8840664586527005,
 "friendly_name": "Draußen  Taupunkt gefühlt",
-"humidity": 89.0,
+"humidity": 89,
 "icon": "mdi:sun-thermometer",
 "options": [
 "dry",
@@ -3617,7 +3507,7 @@
 "attributes": {
 "device_class": "enum",
 "friendly_name": "Draußen  Thoms Discomfort gefühlt",
-"humidity": 89.0,
+"humidity": 89,
 "icon": "mdi:sun-thermometer",
 "options": [
 "no_discomfort",
@@ -5249,7 +5139,7 @@
 "friendly_name": "Lüften Übersicht Dringendster Raum",
 "raeume": [
 {
-"co2": 358.0,
+"co2": 358,
 "dringlichkeit": 3.87,
 "empfehlung": "Stoßlüften (Querlüften) – ca. 10 Min. – bald Regen, lieber jetzt lüften",
 "entfeuchter": false,
@@ -5308,7 +5198,7 @@
 "empfehlung": "Stoßlüften – ca. 10 Min. – bald Regen, lieber jetzt lüften",
 "entfeuchter": false,
 "feuchteunterschied": 1.97,
-"heute_eur_netto": 0.0,
+"heute_eur_netto": 0,
 "heute_kwh_netto": 0.02,
 "laeuft": false,
 "lueften": true,
@@ -5377,10 +5267,10 @@
 ],
 "summe": {
 "heute_eur": 0.22,
-"heute_eur_gespart": 0.0,
+"heute_eur_gespart": 0,
 "heute_eur_netto": 0.22,
 "heute_kwh": 1.54,
-"heute_kwh_gespart": 0.0,
+"heute_kwh_gespart": 0,
 "heute_kwh_netto": 1.54
 },
 "trend_tage": [
@@ -5455,7 +5345,7 @@
 "friendly_name": "Lüften Übersicht Räume mit Lüftungsbedarf",
 "raeume": [
 {
-"co2": 358.0,
+"co2": 358,
 "dringlichkeit": 3.87,
 "empfehlung": "Stoßlüften (Querlüften) – ca. 10 Min. – bald Regen, lieber jetzt lüften",
 "entfeuchter": false,
@@ -5514,7 +5404,7 @@
 "empfehlung": "Stoßlüften – ca. 10 Min. – bald Regen, lieber jetzt lüften",
 "entfeuchter": false,
 "feuchteunterschied": 1.97,
-"heute_eur_netto": 0.0,
+"heute_eur_netto": 0,
 "heute_kwh_netto": 0.02,
 "laeuft": false,
 "lueften": true,
@@ -5584,10 +5474,10 @@
 "state_class": "measurement",
 "summe": {
 "heute_eur": 0.22,
-"heute_eur_gespart": 0.0,
+"heute_eur_gespart": 0,
 "heute_eur_netto": 0.22,
 "heute_kwh": 1.54,
-"heute_kwh_gespart": 0.0,
+"heute_kwh_gespart": 0,
 "heute_kwh_netto": 1.54
 },
 "trend_tage": [
@@ -9886,9 +9776,9 @@
 "friendly_name": "Redmi Daily Screen Time",
 "hours": 0,
 "icon": "mdi:cellphone-clock",
-"minutes": 0.0,
+"minutes": 0,
 "state_class": "total",
-"total_seconds": 0.0,
+"total_seconds": 0,
 "unit_of_measurement": "min"
 },
 "context": {
@@ -11089,7 +10979,7 @@
 "supported_features": 3,
 "temperature": 9.6,
 "temperature_unit": "°C",
-"uv_index": 0.0,
+"uv_index": 0,
 "visibility_unit": "km",
 "wind_bearing": 247.2,
 "wind_speed": 19.8,
@@ -11119,7 +11009,7 @@
 "temperature": 10.2,
 "temperature_unit": "°C",
 "uv_index": 2,
-"visibility": 30.0,
+"visibility": 30,
 "visibility_unit": "km",
 "wind_bearing": "SW",
 "wind_speed": 14.8,
@@ -11144,7 +11034,7 @@
 "pressure": 1009.5,
 "pressure_unit": "hPa",
 "supported_features": 3,
-"temperature": 10.0,
+"temperature": 10,
 "temperature_unit": "°C",
 "visibility_unit": "km",
 "wind_bearing": 239,
@@ -11176,7 +11066,7 @@
 "temperature": 10.3,
 "temperature_unit": "°C",
 "uv_index": 2,
-"visibility": 34.0,
+"visibility": 34,
 "visibility_unit": "km",
 "wind_bearing": "SW",
 "wind_speed": 15.8,
@@ -11199,7 +11089,7 @@
 "friendly_name": "OpenWeatherMap",
 "humidity": 83,
 "precipitation_unit": "mm",
-"pressure": 1009.0,
+"pressure": 1009,
 "pressure_unit": "hPa",
 "supported_features": 3,
 "temperature": 10.2,
@@ -11982,7 +11872,7 @@
 {
 "approvals": 0,
 "claims": 0,
-"cost": 5.0,
+"cost": 5,
 "eid": "sensor.leonie_choreops_belohnungsstatus_eis_oder_sussigkeit",
 "labels": [],
 "name": "Eis oder Süßigkeit",
@@ -11991,7 +11881,7 @@
 {
 "approvals": 0,
 "claims": 0,
-"cost": 25.0,
+"cost": 25,
 "eid": "sensor.leonie_choreops_belohnungsstatus_film_aussuchen",
 "labels": [],
 "name": "Film aussuchen",
@@ -12000,7 +11890,7 @@
 {
 "approvals": 0,
 "claims": 0,
-"cost": 100.0,
+"cost": 100,
 "eid": "sensor.leonie_choreops_belohnungsstatus_ausflug",
 "labels": [],
 "name": "Ausflug (Kino, Schwimmbad …)",
@@ -12237,7 +12127,7 @@
 {
 "approvals": 0,
 "claims": 0,
-"cost": 5.0,
+"cost": 5,
 "eid": "sensor.nele_choreops_belohnungsstatus_eis_oder_sussigkeit",
 "labels": [],
 "name": "Eis oder Süßigkeit",
@@ -12246,7 +12136,7 @@
 {
 "approvals": 0,
 "claims": 0,
-"cost": 25.0,
+"cost": 25,
 "eid": "sensor.nele_choreops_belohnungsstatus_film_aussuchen",
 "labels": [],
 "name": "Film aussuchen",
@@ -12255,7 +12145,7 @@
 {
 "approvals": 0,
 "claims": 0,
-"cost": 100.0,
+"cost": 100,
 "eid": "sensor.nele_choreops_belohnungsstatus_ausflug",
 "labels": [],
 "name": "Ausflug (Kino, Schwimmbad …)",
@@ -12426,7 +12316,7 @@
 {
 "approvals": 0,
 "claims": 0,
-"cost": 5.0,
+"cost": 5,
 "eid": "sensor.lisa_choreops_belohnungsstatus_eis_oder_sussigkeit",
 "labels": [],
 "name": "Eis oder Süßigkeit",
@@ -12435,7 +12325,7 @@
 {
 "approvals": 0,
 "claims": 0,
-"cost": 25.0,
+"cost": 25,
 "eid": "sensor.lisa_choreops_belohnungsstatus_film_aussuchen",
 "labels": [],
 "name": "Film aussuchen",
@@ -12444,7 +12334,7 @@
 {
 "approvals": 0,
 "claims": 0,
-"cost": 100.0,
+"cost": 100,
 "eid": "sensor.lisa_choreops_belohnungsstatus_ausflug",
 "labels": [],
 "name": "Ausflug (Kino, Schwimmbad …)",
@@ -12465,7 +12355,7 @@
 "attributes": {
 "approve_button_eid": "button.leonie_choreops_belohnung_genehmigen_eis_oder_sussigkeit",
 "claim_button_eid": "button.leonie_choreops_belohnung_beanspruchen_eis_oder_sussigkeit",
-"cost": 5.0,
+"cost": 5,
 "disapprove_button_eid": "button.leonie_choreops_belohnung_ablehnen_eis_oder_sussigkeit",
 "friendly_name": "Leonie (ChoreOps) Belohnungsstatus - Eis oder Süßigkeit",
 "icon": "mdi:ice-cream",
@@ -12486,7 +12376,7 @@
 "attributes": {
 "approve_button_eid": "button.leonie_choreops_belohnung_genehmigen_film_aussuchen",
 "claim_button_eid": "button.leonie_choreops_belohnung_beanspruchen_film_aussuchen",
-"cost": 25.0,
+"cost": 25,
 "disapprove_button_eid": "button.leonie_choreops_belohnung_ablehnen_film_aussuchen",
 "friendly_name": "Leonie (ChoreOps) Belohnungsstatus - Film aussuchen",
 "icon": "mdi:movie-open",
@@ -12507,7 +12397,7 @@
 "attributes": {
 "approve_button_eid": "button.leonie_choreops_belohnung_genehmigen_ausflug",
 "claim_button_eid": "button.leonie_choreops_belohnung_beanspruchen_ausflug",
-"cost": 100.0,
+"cost": 100,
 "disapprove_button_eid": "button.leonie_choreops_belohnung_ablehnen_ausflug",
 "friendly_name": "Leonie (ChoreOps) Belohnungsstatus - Ausflug (Kino, Schwimmbad …)",
 "icon": "mdi:ticket",
@@ -12528,7 +12418,7 @@
 "attributes": {
 "approve_button_eid": "button.nele_choreops_belohnung_genehmigen_eis_oder_sussigkeit",
 "claim_button_eid": "button.nele_choreops_belohnung_beanspruchen_eis_oder_sussigkeit",
-"cost": 5.0,
+"cost": 5,
 "disapprove_button_eid": "button.nele_choreops_belohnung_ablehnen_eis_oder_sussigkeit",
 "friendly_name": "Nele (ChoreOps) Belohnungsstatus - Eis oder Süßigkeit",
 "icon": "mdi:ice-cream",
@@ -12549,7 +12439,7 @@
 "attributes": {
 "approve_button_eid": "button.nele_choreops_belohnung_genehmigen_film_aussuchen",
 "claim_button_eid": "button.nele_choreops_belohnung_beanspruchen_film_aussuchen",
-"cost": 25.0,
+"cost": 25,
 "disapprove_button_eid": "button.nele_choreops_belohnung_ablehnen_film_aussuchen",
 "friendly_name": "Nele (ChoreOps) Belohnungsstatus - Film aussuchen",
 "icon": "mdi:movie-open",
@@ -12570,7 +12460,7 @@
 "attributes": {
 "approve_button_eid": "button.nele_choreops_belohnung_genehmigen_ausflug",
 "claim_button_eid": "button.nele_choreops_belohnung_beanspruchen_ausflug",
-"cost": 100.0,
+"cost": 100,
 "disapprove_button_eid": "button.nele_choreops_belohnung_ablehnen_ausflug",
 "friendly_name": "Nele (ChoreOps) Belohnungsstatus - Ausflug (Kino, Schwimmbad …)",
 "icon": "mdi:ticket",
@@ -12591,7 +12481,7 @@
 "attributes": {
 "approve_button_eid": "button.lisa_choreops_belohnung_genehmigen_eis_oder_sussigkeit",
 "claim_button_eid": "button.lisa_choreops_belohnung_beanspruchen_eis_oder_sussigkeit",
-"cost": 5.0,
+"cost": 5,
 "disapprove_button_eid": "button.lisa_choreops_belohnung_ablehnen_eis_oder_sussigkeit",
 "friendly_name": "Lisa (ChoreOps) Belohnungsstatus - Eis oder Süßigkeit",
 "icon": "mdi:ice-cream",
@@ -12612,7 +12502,7 @@
 "attributes": {
 "approve_button_eid": "button.lisa_choreops_belohnung_genehmigen_film_aussuchen",
 "claim_button_eid": "button.lisa_choreops_belohnung_beanspruchen_film_aussuchen",
-"cost": 25.0,
+"cost": 25,
 "disapprove_button_eid": "button.lisa_choreops_belohnung_ablehnen_film_aussuchen",
 "friendly_name": "Lisa (ChoreOps) Belohnungsstatus - Film aussuchen",
 "icon": "mdi:movie-open",
@@ -12633,7 +12523,7 @@
 "attributes": {
 "approve_button_eid": "button.lisa_choreops_belohnung_genehmigen_ausflug",
 "claim_button_eid": "button.lisa_choreops_belohnung_beanspruchen_ausflug",
-"cost": 100.0,
+"cost": 100,
 "disapprove_button_eid": "button.lisa_choreops_belohnung_ablehnen_ausflug",
 "friendly_name": "Lisa (ChoreOps) Belohnungsstatus - Ausflug (Kino, Schwimmbad …)",
 "icon": "mdi:ticket",
@@ -12649,8 +12539,7 @@
 "last_changed": "2026-11-01T08:00:00+00:00",
 "last_updated": "2026-11-01T08:00:00+00:00",
 "state": "locked"
-}
-,
+},
 "sensor.lichtsteuerung_wohnzimmer_status": {
 "attributes": {
 "ausschalt_timer_aktiv": false,
@@ -13202,5 +13091,371 @@
 "last_changed": "2026-01-01T12:00:00+00:00",
 "last_updated": "2026-01-01T12:00:00+00:00",
 "state": "22:45"
+},
+"binary_sensor.nina_warning_delbruck_stadt_paderborn_nordrhein_westfalen_1": {
+"attributes": {
+"device_class": "safety",
+"friendly_name": "Warnung 1"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "binary_sensor.nina_warning_delbruck_stadt_paderborn_nordrhein_westfalen_1",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "on"
+},
+"sensor.delbruck_stadt_paderborn_nordrhein_westfalen_uberschrift_1": {
+"attributes": {
+"friendly_name": "Überschrift 1"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.delbruck_stadt_paderborn_nordrhein_westfalen_uberschrift_1",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "Amtliche WARNUNG vor DAUERREGEN"
+},
+"sensor.delbruck_stadt_paderborn_nordrhein_westfalen_absender_1": {
+"attributes": {
+"friendly_name": "Absender 1"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.delbruck_stadt_paderborn_nordrhein_westfalen_absender_1",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "Deutscher Wetterdienst"
+},
+"sensor.delbruck_stadt_paderborn_nordrhein_westfalen_schweregrad_1": {
+"attributes": {
+"friendly_name": "Schweregrad 1",
+"device_class": "enum"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.delbruck_stadt_paderborn_nordrhein_westfalen_schweregrad_1",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "moderate"
+},
+"sensor.delbruck_stadt_paderborn_nordrhein_westfalen_betroffene_regionen_1": {
+"attributes": {
+"friendly_name": "Betroffene Regionen 1"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.delbruck_stadt_paderborn_nordrhein_westfalen_betroffene_regionen_1",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "Stadt Delbrück, Stadt Salzkotten, Stadt Paderborn"
+},
+"sensor.delbruck_stadt_paderborn_nordrhein_westfalen_weitere_informationen_url_1": {
+"attributes": {
+"friendly_name": "URL 1"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.delbruck_stadt_paderborn_nordrhein_westfalen_weitere_informationen_url_1",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "https://dwd.de/warnungen"
+},
+"sensor.delbruck_stadt_paderborn_nordrhein_westfalen_uberschrift_2": {
+"attributes": {
+"friendly_name": "Überschrift 2"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.delbruck_stadt_paderborn_nordrhein_westfalen_uberschrift_2",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "unavailable"
+},
+"sensor.backup_last_successful_automatic_backup": {
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Backup Letztes erfolgreiches automatisches Backup"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.backup_last_successful_automatic_backup",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "2026-01-01T04:22:43+00:00"
+},
+"sensor.backup_next_scheduled_automatic_backup": {
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Backup Nächstes geplantes automatisches Backup"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.backup_next_scheduled_automatic_backup",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "2026-01-02T04:06:47+00:00"
+},
+"sensor.backup_last_attempted_automatic_backup": {
+"attributes": {
+"device_class": "timestamp",
+"friendly_name": "Backup Letztes versuchtes automatisches Backup"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.backup_last_attempted_automatic_backup",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "2026-01-01T04:20:00+00:00"
+},
+"sensor.backup_backup_manager_state": {
+"attributes": {
+"device_class": "enum",
+"friendly_name": "Backup Backup-Manager-Zustand"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.backup_backup_manager_state",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "idle"
+},
+"sensor.backup_grosse_des_letzten_erfolgreichen_automatischen_backups": {
+"attributes": {
+"unit_of_measurement": "MB",
+"device_class": "data_size",
+"friendly_name": "Backup Größe"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.backup_grosse_des_letzten_erfolgreichen_automatischen_backups",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "1113.4"
+},
+"sensor.ha_housekeeper_backup_schutz": {
+"attributes": {
+"external_copy": true,
+"encrypted": true,
+"device_class": "enum",
+"friendly_name": "HA Housekeeper Backup-Schutz"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.ha_housekeeper_backup_schutz",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "ok"
+},
+"sensor.core_200s_series_restlebensdauer_des_filters": {
+"attributes": {
+"unit_of_measurement": "%",
+"state_class": "measurement",
+"friendly_name": "Core 200S Series Restlebensdauer des Filters"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.core_200s_series_restlebensdauer_des_filters",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "0"
+},
+"button.schlafzimmer_core_200s_series_filter_zurucksetzen": {
+"attributes": {
+"friendly_name": "Core 200S Series Filter zurücksetzen"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "button.schlafzimmer_core_200s_series_filter_zurucksetzen",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "unknown"
+},
+"binary_sensor.wintergarten_luftentfeuchter_filterreinigung": {
+"attributes": {
+"friendly_name": "Luftentfeuchter Filterreinigung"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "binary_sensor.wintergarten_luftentfeuchter_filterreinigung",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "off"
+},
+"sensor.nele_family_link_nele_daily_screen_time": {
+"attributes": {
+"unit_of_measurement": "min",
+"device_class": "duration",
+"app_count": 6,
+"friendly_name": "Nele (Family Link) Tägliche Bildschirmzeit"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.nele_family_link_nele_daily_screen_time",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "47"
+},
+"switch.nele_family_link_nele_daily_limit": {
+"attributes": {
+"friendly_name": "Nele (Family Link) Tageslimit"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "switch.nele_family_link_nele_daily_limit",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "on"
+},
+"select.nele_family_link_nele_web_filter": {
+"attributes": {
+"options": [
+"allow_all",
+"block_mature",
+"only_approved"
+],
+"friendly_name": "Nele Webfilter"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "select.nele_family_link_nele_web_filter",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "block_mature"
+},
+"number.nele_family_link_monday_limit": {
+"attributes": {
+"unit_of_measurement": "min",
+"friendly_name": "Nele monday limit"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "number.nele_family_link_monday_limit",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "60"
+},
+"number.nele_family_link_tuesday_limit": {
+"attributes": {
+"unit_of_measurement": "min",
+"friendly_name": "Nele tuesday limit"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "number.nele_family_link_tuesday_limit",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "60"
+},
+"number.nele_family_link_wednesday_limit": {
+"attributes": {
+"unit_of_measurement": "min",
+"friendly_name": "Nele wednesday limit"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "number.nele_family_link_wednesday_limit",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "60"
+},
+"number.nele_family_link_thursday_limit": {
+"attributes": {
+"unit_of_measurement": "min",
+"friendly_name": "Nele thursday limit"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "number.nele_family_link_thursday_limit",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "60"
+},
+"number.nele_family_link_friday_limit": {
+"attributes": {
+"unit_of_measurement": "min",
+"friendly_name": "Nele friday limit"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "number.nele_family_link_friday_limit",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "60"
+},
+"number.nele_family_link_saturday_limit": {
+"attributes": {
+"unit_of_measurement": "min",
+"friendly_name": "Nele saturday limit"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "number.nele_family_link_saturday_limit",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "120"
+},
+"number.nele_family_link_sunday_limit": {
+"attributes": {
+"unit_of_measurement": "min",
+"friendly_name": "Nele sunday limit"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "number.nele_family_link_sunday_limit",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "120"
+},
+"sensor.home_entfernung_von_jenny": {
+"attributes": {
+"unit_of_measurement": "m",
+"device_class": "distance",
+"friendly_name": "Home Entfernung von Jenny"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.home_entfernung_von_jenny",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "0"
+},
+"sensor.home_bewegung_von_jenny": {
+"attributes": {
+"friendly_name": "Home Bewegung von Jenny"
+},
+"context": {
+"id": "fixture"
+},
+"entity_id": "sensor.home_bewegung_von_jenny",
+"last_changed": "2026-01-01T12:00:00+00:00",
+"last_updated": "2026-01-01T12:00:00+00:00",
+"state": "arrived"
 }
 }
