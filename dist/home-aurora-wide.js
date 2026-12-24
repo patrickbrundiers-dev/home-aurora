@@ -36,6 +36,17 @@ const DEFAULTS = {
   morning: { from: '05:30', to: '09:30', shift: [{ name: 'Jenny', cal: 'calendar.dienstplan_jenny_dienstplan' }], extra: [{ name: 'Nele', schedule: 'schedule.nele_schultag', label: 'Schule' }, { name: 'Lisa', schedule: 'schedule.lisa_schultag', label: 'Kindergarten' }] },
   kidScript: 'script.kinderhandy_aktion',
   kidphones: [{ name: 'Leonie', title: 'Leonies Handy', lock: 'switch.redmi', b15: 'button.redmi_15min', b30: 'button.redmi_30min', b60: 'button.redmi_60min', reset: 'button.redmi_reset_bonus', ring: 'button.redmi_ring', used: 'sensor.redmi_daily_screen_time', bonus: 'sensor.redmi_active_bonus', next: 'sensor.redmi_next_restriction', limit: 'sensor.redmi_daily_limit', bed: 'binary_sensor.redmi_bedtime_active', school: 'binary_sensor.redmi_school_time_active', reached: 'binary_sensor.redmi_daily_limit_reached', schoolFree: 'input_boolean.leonie_schule_heute_frei', schoolWin: 'input_text.leonie_schulzeit_original_heute' }],
+  // pz52: Neue Infos. nina.match = Teil der Entitäts-ID der NINA-Sensoren; backup = eingebaute Backup-Integration + HA Housekeeper;
+  // filters = Filteranzeigen (pct = Restlebensdauer %, flag = „reinigen“-Sensor, reset = Knopf); familylink = Kinder ohne Sperr-Schalter (nur Anzeige);
+  // proximity.zone = Präfix der Proximity-Sensoren (sensor.<zone>_entfernung_von_<vorname>)
+  nina: { match: 'delbruck_stadt_paderborn' },
+  backup: { last: 'sensor.backup_last_successful_automatic_backup', next: 'sensor.backup_next_scheduled_automatic_backup', attempt: 'sensor.backup_last_attempted_automatic_backup', state: 'sensor.backup_backup_manager_state', size: 'sensor.backup_grosse_des_letzten_erfolgreichen_automatischen_backups', guard: 'sensor.ha_housekeeper_backup_schutz', maxHours: 50 },
+  filters: [
+    { name: 'Luftreiniger Schlafzimmer', pct: 'sensor.core_200s_series_restlebensdauer_des_filters', reset: 'button.schlafzimmer_core_200s_series_filter_zurucksetzen' },
+    { name: 'Luftentfeuchter Wintergarten', flag: 'binary_sensor.wintergarten_luftentfeuchter_filterreinigung' },
+  ],
+  familylink: [{ name: 'Nele', title: 'Neles Handy', used: 'sensor.nele_family_link_nele_daily_screen_time', limitOn: 'switch.nele_family_link_nele_daily_limit', filter: 'select.nele_family_link_nele_web_filter', limits: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].map(d => `number.nele_family_link_${d}_limit`) }],
+  proximity: { zone: 'home' },
   unlock: { entity: 'input_boolean.tablet_entsperrt', pin: 'input_text.tablet_pin', code: '' },
   alerts: { now: 'sensor.stadt_delbruck_aktuelle_warnstufe', pre: 'sensor.stadt_delbruck_vorwarnstufe', washer: { name: 'Waschmaschine', state: 'sensor.waschmaschine_zustand', pct: 'sensor.waschmaschine_fortschritt', left: 'sensor.waschmaschine_verbleibende_zeit', unload: 'button.badezimmer_waschmaschine_als_entladen_markieren' } },
   calendars: [
@@ -1631,6 +1642,12 @@ input.rx-bar[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;borde
 .rwd .chb{justify-content:center;width:100%}.rwd .chb.arm{background:rgba(251,191,36,.3);border-color:#fbbf24;color:#fde68a}
 .rwda{display:flex;gap:6px;min-width:0}.rwda .chb{width:auto;min-width:0}.rwda .chb.ok{flex:1}.rwdn{font-size:12.5px;color:var(--tx3);text-align:center;min-height:38px;display:grid;place-items:center}
 
+/* pz52: NINA-Warnungen, Filter, Family Link */
+.nina{border-radius:18px;padding:14px 16px;margin-bottom:10px;border:1px solid var(--line);background:rgba(var(--wh),.05)}.nina.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}.nina.bad{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.1)}
+.ninah{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:15px}.nina.warn .ninah svg{color:#fbbf24}.nina.bad .ninah svg{color:#fb7185}.ninar{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:var(--tx2)}
+.ninal{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none}
+.fltb{height:5px;border-radius:99px;background:rgba(var(--wh),.1);margin-top:6px;overflow:hidden;max-width:220px}.fltb u{display:block;height:100%;border-radius:99px}.vst .fltb{max-width:none;margin-top:8px}
+.fld{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.fld div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:12px;background:rgba(var(--wh),.05);font-size:12.5px}.fld b{font-size:11px;color:var(--tx3);font-weight:600}.fld .td{background:rgba(94,234,212,.12);outline:1px solid rgba(94,234,212,.4)}.fld .td b{color:var(--acc)}
 `;
 /* ───────────── Weihnachts-Theme (1. Advent bis 6. Januar) ─────────────
    Nur wirksam, solange .app die Klasse xmas trägt (_xmasApply). Farben bleiben dezent: die Glas-Karten
@@ -1765,7 +1782,7 @@ class HomeAurora extends HTMLElement {
     for (const k in h.states) if (k.startsWith('sensor.') && h.states[k].attributes?.thermostat_setpoints) dhs.push(h.states[k]);
     l.push(...this._heatScan(dhs));
     this._loadPlans();
-    for (const k in h.states) if (k.startsWith('light.') || (k.startsWith('sensor.') && k.includes('timer')) || this._isBat(k) || this._isContact(k) || k.includes(this._pid) || h.states[k].attributes?.putzplan_task || (k.startsWith('text.') && k.includes('_schedule_')) || (k.startsWith('sensor.') && k.includes('_choreops_')) || k.includes('.lichtsteuerung_') || k === 'input_select.hausmodus') l.push(k);
+    for (const k in h.states) if (k.startsWith('light.') || (k.startsWith('sensor.') && k.includes('timer')) || this._isBat(k) || this._isContact(k) || k.includes(this._pid) || h.states[k].attributes?.putzplan_task || (k.startsWith('text.') && k.includes('_schedule_')) || (k.startsWith('sensor.') && k.includes('_choreops_')) || k.includes('.lichtsteuerung_') || k === 'input_select.hausmodus' || this._ninaHead(k) || (k.startsWith('sensor.') && /_(entfernung|bewegung)_von_/.test(k))) l.push(k);
     this._xw = l; this._xwT = now;
     return l;
   }
@@ -2034,7 +2051,7 @@ class HomeAurora extends HTMLElement {
     { const sr = this._shopRow(); if (sr) xr.splice(Math.min(xr.length, 1), 0, sr); }
     { const cr = this._choRow(); if (cr) xr.splice(Math.min(xr.length, 1), 0, cr); }
     xr.splice(Math.min(xr.length, 2), 0, ...this._cleanRows());
-    xr.push(...this._kidRows());
+    xr.push(...this._kidRows(), ...this._flRows());
     { const mr = this._musicRow(); if (mr) xr.push(mr); }
     if (this._s(ex.winter)) xr.push(`<button class="xr" data-act="more" data-e="${ex.winter}"><div class="ico">${ic(this._val(ex.winter) === 'on' ? 'thermo' : 'sun', 19)}</div><div><div class="t">Heizmodus</div><div class="s">${this._val(ex.winter) === 'on' ? 'Wintermodus aktiv' : 'Sommerbetrieb'}</div></div></button>`);
     const sa = this._s(c.sun)?.attributes, sUp = this._val(c.sun) === 'above_horizon';
@@ -2346,6 +2363,7 @@ class HomeAurora extends HTMLElement {
     const MS = this._missing();
     if (MS.length) A.push({ id: 'miss', cls: 'warn', icon: 'alert', text: MS.length === 1 ? 'Gerät fehlt' : `${MS.length} Geräte fehlen`, sub: MS[0], act: 'sys' });
     A.push(...this._alertsHome());
+    A.push(...this._ninaAlerts(), ...this._bkAlerts(), ...this._fltAlerts());
     A.unshift(...this._tmrAlerts());
     /* Wichtiges zuerst, damit es in einer vollen Leiste nie hinten landet: kritisch → Fehler → Warnung/laufender Timer → Info → OK (sonst Reihenfolge wie oben) */
     const rk = a => a.crit ? 0 : a.cls === 'bad' ? 1 : a.cls === 'warn' || a.tmr ? 2 : a.cls === 'info' ? 3 : 4;
@@ -2845,9 +2863,13 @@ class HomeAurora extends HTMLElement {
     if (D.cr.length) parts.push(`${D.cr.length} Gerät${D.cr.length === 1 ? '' : 'e'} offline`);
     if (D.iss.length) parts.push(`${D.iss.length} Reparatur${D.iss.length === 1 ? '' : 'en'}`);
     if (D.ups.length) parts.push(`${D.ups.length} Update${D.ups.length === 1 ? '' : 's'}`);
+    const B = this._backup(), F = this._filters().filter(x => x.due);
+    if (B && B.lvl !== 'ok' && !B.running) parts.unshift(B.txt);
+    if (F.length) parts.push(`${F.length} Filter ${F.length === 1 ? 'fällig' : 'fällig'}`);
     const tail = D.nOther ? ` · ${D.nOther} weitere inaktiv` : '';
-    const col = D.lvl === 'bad' ? '#fb7185' : D.lvl === 'warn' ? '#fbbf24' : '#34d399';
-    return `<button class="xr" data-act="sys"><div class="ico" style="color:${col};background:${col}22">${ic(D.lvl === 'ok' ? 'check' : 'wrench', 19)}</div><div><div class="t">System</div><div class="s">${esc((parts.length ? parts.join(' · ') : 'Alles in Ordnung') + tail)}</div></div><span class="dot" style="background:${col};color:${col}"></span></button>`;
+    const lvl = D.lvl === 'bad' || (B && B.lvl === 'bad') ? 'bad' : D.lvl === 'warn' || (B && B.lvl === 'warn') || F.length ? 'warn' : 'ok';
+    const col = lvl === 'bad' ? '#fb7185' : lvl === 'warn' ? '#fbbf24' : '#34d399';
+    return `<button class="xr" data-act="sys"><div class="ico" style="color:${col};background:${col}22">${ic(lvl === 'ok' ? 'check' : 'wrench', 19)}</div><div><div class="t">System</div><div class="s">${esc((parts.length ? parts.join(' · ') : 'Alles in Ordnung') + tail)}</div></div><span class="dot" style="background:${col};color:${col}"></span></button>`;
   }
   _sSys() {
     const D = this._sysData();
@@ -2856,6 +2878,7 @@ class HomeAurora extends HTMLElement {
     const oth = Object.entries(D.other).sort((a, b) => b[1] - a[1]);
     return `<div class="grab"></div><div class="sh"><div class="ico">${ic('wrench', 24)}</div><div><h2>Systemstatus</h2><p>${D.lvl === 'ok' ? 'Alles Wichtige in Ordnung' : 'Es gibt Hinweise'}</p></div><button class="x" data-act="close">${ic('close', 20)}</button></div>
       ${D.miss.length ? `<div class="lab2">FEHLT IN HOME ASSISTANT · ${D.miss.length}</div>${D.miss.map(e => row('alert', e, 'Im Dashboard eingetragen, in Home Assistant nicht gefunden', '', 'fehlt', '#fbbf24')).join('')}<div class="card-note">Meist umbenannt oder gelöscht. Das Dashboard blendet diese Geräte aus, bis die Entitäts-ID in der Konfiguration angepasst ist.</div>` : `<div class="lab2">GERÄTE-CHECK</div><div class="empty">✨ Alle ${this._watch.filter(e => /^[a-z_]+\.[a-z0-9_]*[a-z0-9]$/.test(e)).length} eingetragenen Geräte gefunden</div>`}
+      ${this._bkSection()}${this._fltSection()}
       <div class="lab2">UPDATES · ${D.ups.length}</div>${D.ups.length ? D.ups.map(u => row('refresh', u.n, u.cur && u.lat ? `${u.cur} → ${u.lat}` : '', u.e, 'verfügbar', '#38bdf8')).join('') : '<div class="empty">✨ Alles ist aktuell</div>'}
       <div class="lab2">REPARATUREN · ${D.iss.length}</div>${D.iss.length ? D.iss.map(i => row('alert', (i.domain || 'System') + ' · ' + prettyIssue(i), i.severity ? 'Schwere: ' + i.severity : '', '', '', i.severity === 'warning' ? '#fbbf24' : '#fb7185')).join('') + '<div class="card-note">Details unter Einstellungen › System › Reparaturen</div>' : `<div class="empty">${this._sys ? '✨ Keine offenen Reparaturen' : 'Wird geladen …'}</div>`}
       <div class="lab2">NICHT VERFÜGBAR · WICHTIG · ${D.cr.length}</div>${D.cr.length ? D.cr.map(e => row(dom(e) === 'light' ? 'bulb' : dom(e) === 'climate' ? 'thermo' : 'plug', this._name(e), e, e, 'offline', '#fb7185')).join('') : '<div class="empty">✨ Alle wichtigen Geräte sind erreichbar</div>'}
@@ -3284,6 +3307,7 @@ class HomeAurora extends HTMLElement {
     const src = a.source, dev = this._h.entities?.[src]?.device_id;
     if (dev) for (const k in this._h.entities) { const en = this._h.entities[k]; if (en.device_id === dev && this._attr(k, 'device_class') === 'battery') { const v = this._num(k); if (v != null) { bat = v; break; } } }
     if (bat == null && this._attr(src, 'battery_level') != null) bat = this._attr(src, 'battery_level');
+    const PX = !home && this._prox(e); if (PX) { dist = PX.km; if (PX.dir) dir = PX.dir; if (dir !== 'näher') eta = null; }
     return { e, s, a, home, dist, dir, eta, bat, since: s.last_changed, zone: home ? 'Zuhause' : s.state === 'not_home' ? 'Unterwegs' : s.state };
   }
   _pSub(p) {
@@ -3298,7 +3322,7 @@ class HomeAurora extends HTMLElement {
       <div><div class="t">${esc(p.a.friendly_name || p.e)}</div><div class="s">${p.home ? 'Zuhause' : esc(p.zone)}${p.since ? ' · seit ' + new Date(p.since).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : ''}</div>
       <div class="vchips" style="margin-top:6px">${p.dist != null ? `<span class="vchip">${ic('radar', 13)}${p.dist < 1 ? Math.round(p.dist * 1000) + ' m' : de(p.dist, 1) + ' km'} entfernt</span>` : ''}${p.dir === 'näher' ? `<span class="vchip good">${ic('chevron', 13)}kommt näher${p.eta ? ' · ≈' + p.eta + ' Min.' : ''}</span>` : p.dir === 'weiter' ? `<span class="vchip">${ic('chevron', 13)}entfernt sich</span>` : ''}${p.bat != null ? `<span class="vchip ${p.bat <= 15 ? 'bad' : ''}">${ic('battery', 13)}${de(p.bat, 0)} %</span>` : ''}${p.a.gps_accuracy != null && !p.home ? `<span class="vchip">GPS ±${de(p.a.gps_accuracy, 0)} m</span>` : ''}</div></div></div>`;
     const home = P.filter(p => p.home).length;
-    return `<div class="grab"></div><div class="sh"><div class="ico">${ic('user', 24)}</div><div><h2>Wer ist da?</h2><p>${home} von ${P.length} zuhause</p></div><button class="x" data-act="close">${ic('close', 20)}</button></div>${P.map(row).join('')}<div class="card-note">Entfernung und Richtung berechnet die Karte aus den GPS-Daten der Personen. Die Ankunftszeit ist nur eine grobe Schätzung.</div>`;
+    return `<div class="grab"></div><div class="sh"><div class="ico">${ic('user', 24)}</div><div><h2>Wer ist da?</h2><p>${home} von ${P.length} zuhause</p></div><button class="x" data-act="close">${ic('close', 20)}</button></div>${P.map(row).join('')}<div class="card-note">Entfernung und Richtung kommen aus der Proximity-Integration von Home Assistant, sonst rechnet die Karte sie aus den GPS-Daten der Personen. Die Ankunftszeit ist nur eine grobe Schätzung.</div>`;
   }
 
   /* ───────────── v5.2: Energie über Zeit ───────────── */
@@ -5757,6 +5781,141 @@ class HomeAurora extends HTMLElement {
     const cand = lit ? `<span class="xc" aria-hidden="true">${[0, 1, 2, 3].map(i => `<b class="${i < lit ? 'on' : ''}"></b>`).join('')}</span>` : `<span aria-hidden="true">${m === 0 && day < 6 || day === 31 ? '✨' : m === 0 ? '⭐' : '🎄'}</span>`;
     return `<div class="xm">${cand}<span>${txt}</span></div>`;
   }
+
+  /* ───────────── pz52: Neue Infos – NINA-Warnungen, Backup, Filter, Family Link ohne Sperre (Nele), Entfernung per Proximity ───────────── */
+
+  /* NINA (Integration „NINA“): je Warnplatz N gibt es sensor.<region>_uberschrift_N, _schweregrad_N, _absender_N, _betroffene_regionen_N und
+     _weitere_informationen_url_N. Aktiv ist eine Warnung, solange ihre Überschrift einen Wert hat (sonst „nicht verfügbar“).
+     YAML: nina: { match: '<Teil der Entitäts-ID>' } oder nina: false */
+  _ninaC() { const c = this._c.nina; return c === false ? null : { match: 'delbruck_stadt_paderborn', ...(DEFAULTS.nina || {}), ...(c || {}) }; }
+  _ninaHead(k) { const C = this._ninaC(); return !!C && k.startsWith('sensor.') && k.includes('_uberschrift_') && k.includes(C.match); }
+  _nina() {
+    const C = this._ninaC(); if (!C || !this._h) return [];
+    const SV = { extreme: 0, severe: 1, moderate: 2, minor: 3 }, seen = new Set(), out = [];
+    for (const e of this._xIds()) {
+      const m = /^sensor\.(.+)_uberschrift_(\d+)$/.exec(e); if (!m || !this._ninaHead(e)) continue;
+      const head = this._val(e); if (!okv(head) || !String(head).trim()) continue;
+      const b = 'sensor.' + m[1] + '_', n = m[2], v = x => { const s = this._val(b + x + '_' + n); return okv(s) ? String(s) : ''; };
+      const from = v('absender'), key = head + '|' + from; if (seen.has(key)) continue; seen.add(key);
+      const sev = v('schweregrad').toLowerCase();
+      out.push({ e, n: +n, head: String(head), title: this._ninaTitle(head), sev, rank: SV[sev] ?? 4, from, fromShort: /deutscher wetterdienst/i.test(from) ? 'DWD' : from, reg: v('betroffene_regionen'), url: /^https?:\/\//.test(v('weitere_informationen_url')) ? v('weitere_informationen_url') : '' });
+    }
+    return out.sort((a, b) => a.rank - b.rank || a.n - b.n);
+  }
+  /* „Amtliche WARNUNG vor DAUERREGEN“ → „Warnung vor Dauerregen“ */
+  _ninaTitle(h) { return String(h).replace(/^amtliche\s+/i, '').replace(/[A-ZÄÖÜ]{3,}/g, w => w[0] + w.slice(1).toLowerCase()).replace(/^./, x => x.toUpperCase()); }
+  _ninaSev(sev) { return { extreme: ['Extreme Gefahr', 'bad'], severe: ['Hohe Gefahr', 'bad'], moderate: ['Gefahr', 'warn'], minor: ['Geringe Gefahr', 'info'] }[sev] || ['Hinweis', 'info']; }
+  _ninaAlerts() {
+    const N = this._nina(); if (!N.length) return [];
+    /* Die DWD-Warnstufe zeigt Aurora schon selbst: Warnungen des DWD aus NINA dann nicht doppelt */
+    const dwd = (this._num(this._c.alerts.now) || 0) > 0, L = N.filter(w => !(dwd && w.fromShort === 'DWD'));
+    if (!L.length) return [];
+    const w = L[0], cls = this._ninaSev(w.sev)[1];
+    return [{ id: 'nina', crit: w.sev === 'extreme' || w.sev === 'severe', cls, icon: 'alert', text: w.title, sub: (w.fromShort || 'NINA') + (L.length > 1 ? ` · +${L.length - 1}` : ''), act: 'nina' }];
+  }
+  _sNina() {
+    const N = this._nina();
+    const card = w => { const [t, cls] = this._ninaSev(w.sev); return `<div class="nina ${cls}"><div class="ninah">${ic('alert', 18)}<b>${esc(w.title)}</b></div>
+      <div class="vchips"><span class="vchip ${cls === 'bad' ? 'bad' : ''}">${esc(t)}</span>${w.from ? `<span class="vchip">${esc(w.from)}</span>` : ''}</div>
+      ${w.reg ? `<p class="ninar">Betroffen: ${esc(w.reg.length > 220 ? w.reg.slice(0, 220).replace(/,[^,]*$/, '') + ' …' : w.reg)}</p>` : ''}
+      ${w.url ? `<a class="ninal" href="${esc(w.url)}" target="_blank" rel="noopener">Mehr Infos ${ic('chevron', 14)}</a>` : ''}</div>`; };
+    return `<div class="grab"></div><div class="sh"><div class="ico">${ic('alert', 24)}</div><div><h2>Warnungen</h2><p>${N.length ? N.length + (N.length === 1 ? ' aktive Warnung' : ' aktive Warnungen') : 'Keine aktive Warnung'} · NINA</p></div><button class="x" data-act="close">${ic('close', 20)}</button></div>
+      ${N.length ? N.map(card).join('') : '<div class="empty">✨ Für eure Region liegt gerade keine Warnung vor</div>'}
+      <div class="card-note">Quelle: Warn-App NINA des Bundes (Bevölkerungsschutz, Wetterdienst, Hochwasser, Polizei). Die Warnung verschwindet, sobald sie aufgehoben ist.</div>`;
+  }
+
+  /* Backup: eingebaute Backup-Integration von Home Assistant, dazu der Backup-Schutz von HA Housekeeper. YAML backup: { … } oder false */
+  _bkC() { const c = this._c.backup; return c === false ? null : { ...(DEFAULTS.backup || {}), ...(c || {}) }; }
+  _backup() {
+    const C = this._bkC(); if (!C || !this._s(C.last)) return null;
+    const t = x => { const d = Date.parse(this._val(x) || ''); return isNaN(d) ? null : d; };
+    const last = t(C.last), next = t(C.next), att = t(C.attempt), st = this._val(C.state), size = this._num(C.size), G = C.guard && this._s(C.guard);
+    const age = last != null ? Date.now() - last : null, running = /create|receive|restore/.test(st || '');
+    const failed = !running && att != null && (last == null || att - last > 36e5) && Date.now() - att < 3 * 864e5;
+    const old = age == null || age > (C.maxHours || 50) * 36e5;
+    const guardBad = G && okv(G.state) && G.state !== 'ok';
+    const lvl = failed ? 'bad' : old || guardBad ? 'warn' : 'ok';
+    const txt = running ? 'Backup läuft gerade' : failed ? 'Letztes Backup fehlgeschlagen' : old ? 'Backup zu alt' : 'Backup aktuell';
+    return { C, last, next, att, st, size, age, running, failed, old, G, guardBad, lvl, txt };
+  }
+  _bkWhen(ms) {
+    if (ms == null) return '–';
+    const d = new Date(ms), t0 = new Date(); t0.setHours(0, 0, 0, 0); const n = Math.round((new Date(ms).setHours(0, 0, 0, 0) - t0) / 864e5);
+    const day = n === 0 ? 'heute' : n === -1 ? 'gestern' : n === 1 ? 'morgen' : d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' });
+    return day + ' ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+  }
+  _bkAlerts() {
+    const B = this._backup(); if (!B || B.lvl === 'ok' || B.running) return [];
+    return [{ id: 'backup', cls: B.lvl, icon: 'shield', text: B.txt, sub: B.last != null ? 'zuletzt ' + this._bkWhen(B.last) : 'noch keins', act: 'sys' }];
+  }
+  _bkSection() {
+    const B = this._backup(); if (!B) return '';
+    const col = B.lvl === 'bad' ? '#fb7185' : B.lvl === 'warn' ? '#fbbf24' : '#34d399', ga = B.G?.attributes || {};
+    const sz = B.size != null ? (B.size >= 1000 ? de(B.size / 1024, 1) + ' GB' : de(B.size, 0) + ' MB') : '';
+    const row = (ico, t, s, m, c, e) => `<div class="vr ${e ? 'tap' : ''}" ${e ? `data-act="more" data-e="${esc(e)}"` : ''}><div class="ico" style="${c ? `color:${c};background:${c}22` : ''}">${ic(ico, 19)}</div><div><div class="t">${esc(t)}</div>${s ? `<div class="s">${esc(s)}</div>` : ''}</div>${m ? `<div class="m">${esc(m)}</div>` : ''}</div>`;
+    const guard = B.G && okv(B.G.state) ? row('shield', 'Backup-Schutz (Housekeeper)', [ga.external_copy === true ? 'Kopie außer Haus vorhanden' : ga.external_copy === false ? 'keine Kopie außer Haus' : '', ga.encrypted === true ? 'verschlüsselt' : ''].filter(Boolean).join(' · '), B.G.state === 'ok' ? 'ok' : B.G.state, B.guardBad ? '#fbbf24' : '#34d399', B.C.guard) : '';
+    return `<div class="lab2">BACKUP</div>${row(B.running ? 'refresh' : B.lvl === 'ok' ? 'check' : 'alert', B.txt, 'Letztes erfolgreiches: ' + this._bkWhen(B.last) + (sz ? ' · ' + sz : ''), B.age != null ? 'vor ' + this._agoTxt(B.age) : '', col, B.C.last)}${B.next != null ? row('clock', 'Nächstes automatisches Backup', this._bkWhen(B.next), '', '', B.C.next) : ''}${guard}`;
+  }
+
+  /* Filter (Luftreiniger, Luftentfeuchter): pct = Restlebensdauer in %, flag = binary_sensor „muss gereinigt werden“, reset = Knopf zum Zurücksetzen */
+  _filters() {
+    return [].concat(this._c.filters || []).filter(f => f && (this._s(f.pct) || this._s(f.flag))).map(f => {
+      const pct = f.pct ? this._num(f.pct) : null, flag = f.flag && this._val(f.flag) === 'on', low = f.low ?? 10;
+      const due = flag || (pct != null && pct <= low), soon = !due && pct != null && pct <= (f.soon ?? 25);
+      const can = !!(f.reset && dom(f.reset) === 'button' && this._s(f.reset) && this._val(f.reset) !== 'unavailable');
+      return { f, name: f.name || this._name(f.pct || f.flag), pct, flag, due, soon, can, what: f.flag && !f.pct ? 'reinigen' : 'wechseln' };
+    });
+  }
+  _fltAlerts() { return this._filters().filter(x => x.due).map(x => ({ id: 'flt-' + (x.f.pct || x.f.flag), cls: 'warn', icon: 'filter', text: `${x.name}: Filter ${x.what}`, sub: x.pct != null ? de(x.pct, 0) + ' % übrig' : '', act: 'sys' })); }
+  _fltSection() {
+    const F = this._filters(); if (!F.length) return '';
+    return `<div class="lab2">FILTER · ${F.length}</div>${F.map(x => { const col = x.due ? '#fbbf24' : x.soon ? '#fcd34d' : '#34d399', arm = this._fltArm && this._fltArm.e === x.f.reset && Date.now() - this._fltArm.t < 5000;
+      return `<div class="vr"><div class="ico" style="color:${col};background:${col}22">${ic('filter', 19)}</div><div><div class="t">${esc(x.name)}</div><div class="s">${x.due ? 'Filter ' + x.what : x.soon ? 'Filter bald ' + x.what : 'Filter in Ordnung'}${x.pct != null ? ' · ' + de(x.pct, 0) + ' % übrig' : ''}</div>${x.pct != null ? `<div class="fltb"><u style="width:${clamp(x.pct, 0, 100)}%;background:${col}"></u></div>` : ''}</div>${x.can && (x.due || x.soon) ? `<button class="vbt${arm ? ' on' : ''}" data-act="fltreset" data-e="${esc(x.f.reset)}">${arm ? 'Wirklich?' : 'Gewechselt'}</button>` : ''}</div>`; }).join('')}<div class="card-note">„Gewechselt“ setzt die Filteranzeige am Gerät zurück. Zweimal tippen, damit es nicht aus Versehen passiert.</div>`;
+  }
+  _fltReset(e) {
+    if (this._fltArm && this._fltArm.e === e && Date.now() - this._fltArm.t < 5000) { this._fltArm = null; this._h.callService('button', 'press', { entity_id: e }); this._toast('Filteranzeige zurückgesetzt ✓'); }
+    else { this._fltArm = { e, t: Date.now() }; clearTimeout(this._fltT); this._fltT = setTimeout(() => { this._fltArm = null; if (this._sheet?.t === 'sys') this._renderSheet(); }, 5100); }
+    if (this._sheet?.t === 'sys') this._renderSheet();
+  }
+
+  /* Family Link ohne Sperr-Schalter (z. B. Nele): nur anzeigen – Bildschirmzeit heute, Tageslimit, Webfilter. Ändern geht in der Family-Link-App,
+     weil das Dashboard am Wandtablet ohne PIN-Prüfung in Home Assistant keine Limits verstellen soll. */
+  _flKids() { return [].concat(this._c.familylink || []).filter(k => k && this._s(k.used)); }
+  _flInfo(k) {
+    const a = this._s(k.used).attributes || {}, used = this._num(k.used), u = String(this._attr(k.used, 'unit_of_measurement') || '');
+    const min = used == null ? null : /h/i.test(u) && !/min/i.test(u) ? used * 60 : /s$/.test(u) && !/min/i.test(u) ? used / 60 : used;
+    const wd = (new Date().getDay() + 6) % 7, le = (k.limits || [])[wd], lim = le ? this._num(le) : null, on = !k.limitOn || this._val(k.limitOn) === 'on';
+    const flt = k.filter && okv(this._val(k.filter)) ? this._val(k.filter) : '', apps = a.app_count;
+    return { min: min != null ? Math.round(min) : null, lim: on && lim != null ? Math.round(lim) : null, on, flt, apps, days: (k.limits || []).map(e => this._num(e)) };
+  }
+  _hm(m) { return m == null ? '–' : m < 60 ? m + ' Min.' : Math.floor(m / 60) + ' Std.' + (m % 60 ? ' ' + (m % 60) + ' Min.' : ''); }
+  _flRows() {
+    return this._flKids().map((k, i) => { const I = this._flInfo(k), over = I.lim != null && I.min != null && I.min >= I.lim;
+      return `<button class="xr kid" data-act="flk" data-i="${i}"><div class="ico">${ic('phone', 19)}</div><div><div class="t">${esc(k.title || (k.name + 's Handy'))}</div><div class="s">${I.min != null ? this._hm(I.min) + ' heute' : 'Bildschirmzeit unbekannt'}${I.lim != null ? ' · Limit ' + this._hm(I.lim) : I.on ? '' : ' · ohne Limit'}</div></div><span class="kdot ${over ? 'lk' : 'ok'}"></span></button>`; });
+  }
+  _sFl() {
+    const k = this._flKids()[this._sheet.i || 0];
+    if (!k) return `<div class="grab"></div><div class="sh"><div class="ico">${ic('phone', 24)}</div><div><h2>Handy</h2><p>Nicht verfügbar</p></div><button class="x" data-act="close">${ic('close', 20)}</button></div><div class="empty">Family Link liefert gerade keine Daten.</div>`;
+    const I = this._flInfo(k), ttl = k.title || (k.name + 's Handy'), pct = I.lim ? clamp(I.min / I.lim * 100, 0, 100) : null, over = pct != null && pct >= 100;
+    const D = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], wd = (new Date().getDay() + 6) % 7, FL = { allow_all: 'Alles', block_mature: 'Jugendschutz', try_to_block_mature: 'Jugendschutz', only_approved: 'Nur erlaubte' };
+    return `<div class="grab"></div><div class="sh"><div class="ico">${ic('phone', 24)}</div><div><h2>${esc(ttl)}</h2><p>Google Family Link · nur Anzeige</p></div><button class="x" data-act="close">${ic('close', 20)}</button></div>
+      <div class="vst ${over ? 'hot' : 'live'}"><div class="vsi">${ic('clock', 26)}</div><div class="vsx"><div class="vkick">BILDSCHIRMZEIT HEUTE</div><div class="vh1">${this._hm(I.min)}</div><div class="vh2">${I.lim != null ? (over ? 'Tageslimit erreicht' : 'noch ' + this._hm(Math.max(0, I.lim - (I.min || 0))) + ' bis zum Limit') : I.on ? 'Kein Limit für heute' : 'Tageslimit ausgeschaltet'}</div>${pct != null ? `<div class="fltb"><u style="width:${pct}%;background:${over ? '#fb7185' : '#34d399'}"></u></div>` : ''}</div></div>
+      <div class="dg kdg">${this._tile(I.lim != null ? this._hm(I.lim) : 'Aus', 'Tageslimit heute', 'gauge')}${this._tile(I.flt ? esc(FL[I.flt] || I.flt.replace(/_/g, ' ')) : '–', 'Webfilter', 'shield')}${I.apps != null ? this._tile(String(I.apps), 'Apps heute', 'grid') : ''}</div>
+      ${I.days.some(x => x != null) ? `<div class="lab2">TAGESLIMIT PRO WOCHENTAG</div><div class="fld">${I.days.map((m, i) => `<div class="${i === wd ? 'td' : ''}"><b>${D[i]}</b><span>${m != null ? (m >= 60 ? de(m / 60, m % 60 ? 1 : 0) + ' h' : m + "'") : '–'}</span></div>`).join('')}</div>` : ''}
+      <div class="card-note">Limits und Webfilter änderst du in der Family-Link-App. Das Dashboard zeigt sie nur an, damit am Wandtablet niemand ohne PIN etwas verstellt.</div>`;
+  }
+
+  /* Entfernung: Proximity-Integration („Home Entfernung von <Name>“, „Home Bewegung von <Name>“) hat Vorrang vor der eigenen GPS-Rechnung */
+  _prox(e) {
+    const C = this._c.proximity; if (C === false || !this._h) return null;
+    const zone = (C && C.zone) || 'home', nm = String(this._attr(e, 'friendly_name') || '').split(/\s+/)[0], slug = nm.toLowerCase().replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '_');
+    const map = (C && C.map && C.map[e]) || slug; if (!map) return null;
+    const de_ = `sensor.${zone}_entfernung_von_${map}`, mv = `sensor.${zone}_bewegung_von_${map}`;
+    const d = this._num(de_); if (d == null) return null;
+    const u = String(this._attr(de_, 'unit_of_measurement') || 'm'), km = u === 'km' ? d : u === 'mi' ? d * 1.609 : d / 1000;
+    const m = this._val(mv), dir = m === 'towards' ? 'näher' : m === 'away_from' ? 'weiter' : m === 'stationary' ? 'steht' : '';
+    return { km, dir };
+  }
   /* ───────────── Rendern ───────────── */
   _navHtml() {
     return `<div class="logo"></div>${(WALL_UI && this._pzOn() && this._pzView() ? [...TABS, ['clean', 'Putzplan', 'broom']] : TABS).map(t => `<button class="nb ${this._v === t[0] ? 'on' : ''}" data-act="nav" data-v="${t[0]}">${ic(t[2], 24)}<span class="lab">${t[1]}</span></button>`).join('')}
@@ -5823,7 +5982,7 @@ class HomeAurora extends HTMLElement {
     const st = this._sh.scrollTop;
     if (this._sheet.t === 'sched' && this._schedEl && this._sh.contains(this._schedEl)) { this._schedEl.hass = this._h; this._ov.classList.add('show'); return; }
     const r = this._sheet.t === 'room' ? this._c.rooms.find(x => x.id === this._sheet.id) : null;
-    const T = { vroom: () => this._sVRoom(this._sheet.e), persons: () => this._sPersons(), quick: () => this._sQuick(), vent: () => this._sVent(), cal: () => this._sCal(), bat: () => this._sBat(), doors: () => this._sDoors(), sys: () => this._sSys(), waste: () => this._sWaste(), power: () => this._sPower(), sched: () => this._sSched(), set: () => this._sSet(), warn: () => this._sWarn(), radar: () => this._sRadar(), pin: () => this._sPin(), fuel: () => this._sFuel(), plants: () => this._sPlants(), heat: () => this._sHeat(), kid: () => this._sKid(), clean: () => this._sClean(), tv: () => this._sTv(), pzstat: () => this._sPzStat(), music: () => this._sMusic(), radio: () => this._sRadio(), hsf: () => this._sHsf(), shop: () => this._sShop(), cho: () => this._sCho() };
+    const T = { vroom: () => this._sVRoom(this._sheet.e), persons: () => this._sPersons(), quick: () => this._sQuick(), vent: () => this._sVent(), cal: () => this._sCal(), bat: () => this._sBat(), doors: () => this._sDoors(), sys: () => this._sSys(), waste: () => this._sWaste(), power: () => this._sPower(), sched: () => this._sSched(), set: () => this._sSet(), warn: () => this._sWarn(), radar: () => this._sRadar(), pin: () => this._sPin(), fuel: () => this._sFuel(), plants: () => this._sPlants(), heat: () => this._sHeat(), kid: () => this._sKid(), clean: () => this._sClean(), tv: () => this._sTv(), pzstat: () => this._sPzStat(), music: () => this._sMusic(), radio: () => this._sRadio(), hsf: () => this._sHsf(), shop: () => this._sShop(), cho: () => this._sCho(), nina: () => this._sNina(), fl: () => this._sFl() };
     const qn = this.shadowRoot.getElementById('qname'), qv = qn ? qn.value : null, qf = qn && this.shadowRoot.activeElement === qn;
     const an = this.shadowRoot.getElementById('annq'), av = an ? an.value : null, af = an && this.shadowRoot.activeElement === an;
     const sq = this.shadowRoot.getElementById('shopq'), sv = sq ? sq.value : null, sf = sq && this.shadowRoot.activeElement === sq;
@@ -6037,6 +6196,9 @@ class HomeAurora extends HTMLElement {
       case 'rdsrc': this._rdSetSrc(el.dataset.s); break;
       case 'lock': this._lockToggle(); break;
       case 'kid': this._sheet = { t: 'kid', i: parseInt(el.dataset.i, 10) || 0 }; this._renderSheet(); break;
+      case 'flk': this._sheet = { t: 'fl', i: parseInt(el.dataset.i, 10) || 0 }; this._renderSheet(); break;
+      case 'nina': this._sheet = { t: 'nina' }; this._renderSheet(); break;
+      case 'fltreset': this._fltReset(el.dataset.e); break;
       case 'pz': if (!this._pzOn()) break; if (!this._pzView()) { this._sheet = { t: 'clean' }; this._renderSheet(); break; } this._v = 'clean'; this._enter = true; this._counted = false; this._closeSheet(); this._render(); this.scrollIntoView?.({ block: 'start' }); break;
       case 'pzf': { const st = this._pzSt(); if (st) { st.f = e; st.q = ''; this._pzRefresh(); } break; }
       case 'pzdone': this._pzDone(e); break;

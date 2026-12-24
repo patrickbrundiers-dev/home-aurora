@@ -107,9 +107,13 @@
     if (D.cr.length) parts.push(`${D.cr.length} Gerät${D.cr.length === 1 ? '' : 'e'} offline`);
     if (D.iss.length) parts.push(`${D.iss.length} Reparatur${D.iss.length === 1 ? '' : 'en'}`);
     if (D.ups.length) parts.push(`${D.ups.length} Update${D.ups.length === 1 ? '' : 's'}`);
+    const B = this._backup(), F = this._filters().filter(x => x.due);
+    if (B && B.lvl !== 'ok' && !B.running) parts.unshift(B.txt);
+    if (F.length) parts.push(`${F.length} Filter ${F.length === 1 ? 'fällig' : 'fällig'}`);
     const tail = D.nOther ? ` · ${D.nOther} weitere inaktiv` : '';
-    const col = D.lvl === 'bad' ? '#fb7185' : D.lvl === 'warn' ? '#fbbf24' : '#34d399';
-    return `<button class="xr" data-act="sys"><div class="ico" style="color:${col};background:${col}22">${ic(D.lvl === 'ok' ? 'check' : 'wrench', 19)}</div><div><div class="t">System</div><div class="s">${esc((parts.length ? parts.join(' · ') : 'Alles in Ordnung') + tail)}</div></div><span class="dot" style="background:${col};color:${col}"></span></button>`;
+    const lvl = D.lvl === 'bad' || (B && B.lvl === 'bad') ? 'bad' : D.lvl === 'warn' || (B && B.lvl === 'warn') || F.length ? 'warn' : 'ok';
+    const col = lvl === 'bad' ? '#fb7185' : lvl === 'warn' ? '#fbbf24' : '#34d399';
+    return `<button class="xr" data-act="sys"><div class="ico" style="color:${col};background:${col}22">${ic(lvl === 'ok' ? 'check' : 'wrench', 19)}</div><div><div class="t">System</div><div class="s">${esc((parts.length ? parts.join(' · ') : 'Alles in Ordnung') + tail)}</div></div><span class="dot" style="background:${col};color:${col}"></span></button>`;
   }
   _sSys() {
     const D = this._sysData();
@@ -118,6 +122,7 @@
     const oth = Object.entries(D.other).sort((a, b) => b[1] - a[1]);
     return `<div class="grab"></div><div class="sh"><div class="ico">${ic('wrench', 24)}</div><div><h2>Systemstatus</h2><p>${D.lvl === 'ok' ? 'Alles Wichtige in Ordnung' : 'Es gibt Hinweise'}</p></div><button class="x" data-act="close">${ic('close', 20)}</button></div>
       ${D.miss.length ? `<div class="lab2">FEHLT IN HOME ASSISTANT · ${D.miss.length}</div>${D.miss.map(e => row('alert', e, 'Im Dashboard eingetragen, in Home Assistant nicht gefunden', '', 'fehlt', '#fbbf24')).join('')}<div class="card-note">Meist umbenannt oder gelöscht. Das Dashboard blendet diese Geräte aus, bis die Entitäts-ID in der Konfiguration angepasst ist.</div>` : `<div class="lab2">GERÄTE-CHECK</div><div class="empty">✨ Alle ${this._watch.filter(e => /^[a-z_]+\.[a-z0-9_]*[a-z0-9]$/.test(e)).length} eingetragenen Geräte gefunden</div>`}
+      ${this._bkSection()}${this._fltSection()}
       <div class="lab2">UPDATES · ${D.ups.length}</div>${D.ups.length ? D.ups.map(u => row('refresh', u.n, u.cur && u.lat ? `${u.cur} → ${u.lat}` : '', u.e, 'verfügbar', '#38bdf8')).join('') : '<div class="empty">✨ Alles ist aktuell</div>'}
       <div class="lab2">REPARATUREN · ${D.iss.length}</div>${D.iss.length ? D.iss.map(i => row('alert', (i.domain || 'System') + ' · ' + prettyIssue(i), i.severity ? 'Schwere: ' + i.severity : '', '', '', i.severity === 'warning' ? '#fbbf24' : '#fb7185')).join('') + '<div class="card-note">Details unter Einstellungen › System › Reparaturen</div>' : `<div class="empty">${this._sys ? '✨ Keine offenen Reparaturen' : 'Wird geladen …'}</div>`}
       <div class="lab2">NICHT VERFÜGBAR · WICHTIG · ${D.cr.length}</div>${D.cr.length ? D.cr.map(e => row(dom(e) === 'light' ? 'bulb' : dom(e) === 'climate' ? 'thermo' : 'plug', this._name(e), e, e, 'offline', '#fb7185')).join('') : '<div class="empty">✨ Alle wichtigen Geräte sind erreichbar</div>'}
