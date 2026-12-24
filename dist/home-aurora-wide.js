@@ -1648,6 +1648,18 @@ input.rx-bar[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;borde
 .ninal{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none}
 .fltb{height:5px;border-radius:99px;background:rgba(var(--wh),.1);margin-top:6px;overflow:hidden;max-width:220px}.fltb u{display:block;height:100%;border-radius:99px}.vst .fltb{max-width:none;margin-top:8px}
 .fld{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.fld div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:12px;background:rgba(var(--wh),.05);font-size:12.5px}.fld b{font-size:11px;color:var(--tx3);font-weight:600}.fld .td{background:rgba(94,234,212,.12);outline:1px solid rgba(94,234,212,.4)}.fld .td b{color:var(--acc)}
+/* pz53: Handy-Kopf – eine Hinweiszeile, Liste aller Hinweise, Szenen unter der Begrüßung */
+.ban.info{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.4);color:#bae6fd}.ban.ok{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.4);color:#a7f3d0}
+.app.light .ban.info{color:#075985;background:rgba(56,189,248,.16)}.app.light .ban.ok{color:#065f46;background:rgba(52,211,153,.18)}
+.ban .bnm{flex:none;min-width:52px;padding:0 12px;font-weight:700;font-size:14px;color:inherit;border-left:1px solid rgba(var(--wh),.12)}
+.hr1 .bmain{padding:9px 12px;gap:10px}.hr1 .bni{width:34px;height:34px;border-radius:11px}.hr1 .bnt b{font-size:14px}.hr1 .bnt b,.hr1 .bnt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alerts.hlist{flex-direction:column;flex-wrap:nowrap;overflow:visible;margin:0;padding:0}.alerts.hlist .al{width:100%;flex:none}
+.hqa .qa{margin-bottom:0}@media (min-width:861px){.bento>.hqa{grid-row:2}}
+/* pz53: Hinweise im Heizungsfenster */
+.hns{display:flex;flex-direction:column;gap:2px;margin:12px 0 4px;padding:6px 12px;border-radius:16px;background:rgba(var(--wh),.04);border:1px solid var(--line)}
+.hn{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start;padding:7px 0;font-size:13px;line-height:1.4;color:var(--tx2);border-bottom:1px solid var(--line)}.hn:last-of-type{border-bottom:0}.hn svg{margin-top:1px}
+.hn.k0 svg{color:#fb7185}.hn.k0 span{color:var(--tx)}.hn.k1 svg{color:#fbbf24}.hn.k2 svg{color:#38bdf8}.hn.k3 svg{color:var(--tx3)}.hn.k4{color:var(--tx3);font-size:12.5px}.hn.k4 svg{color:var(--tx3)}
+.hnm{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;padding:8px 0 4px;font-size:12.5px;font-weight:600;color:var(--acc)}
 `;
 /* ───────────── Weihnachts-Theme (1. Advent bis 6. Januar) ─────────────
    Nur wirksam, solange .app die Klasse xmas trägt (_xmasApply). Farben bleiben dezent: die Glas-Karten
@@ -2065,11 +2077,12 @@ class HomeAurora extends HTMLElement {
   _vHome() {
     const { c, L, open, V, vr, VD, w, fc, sentence, mini, ex, xr, sunChip, bathState, bathBusy, bathSub } = this._homeBits();
     const AL = this._alerts();
-    const BP = this._banPick(AL)[0], CH = AL.filter(a => a !== BP);
-    return `${this._banner(AL)}${CH.length ? `<div class="alerts">${CH.map(a => this._alertHtml(a)).join('')}</div>` : ''}${this._quick()}<div class="bento">
+    /* pz53: Kopf entschlackt – eine Hinweiszeile (wichtigster Hinweis ausgeschrieben, Rest als „+N“ → Liste), Szenen unter der Begrüßung */
+    return `${this._hintRow(AL)}<div class="bento">
       <div class="c hero s8" style="--i:0">${WALL_UI ? '' : this._xmasMini('xtmh')}<div class="hl"><div><div class="hello">${this._greet()}</div><div class="clock big" id="clk">${this._clockStr()}</div>
         <div class="date">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div><div class="sum">${sentence}</div>${this._xmasMsg()}</div>
         <div class="pp" style="margin-top:20px">${this._persons()}</div></div>${this._rings()}</div>
+      <div class="s12 hqa">${this._quick()}</div>
       <div class="c wxh s4 tap" style="--i:1;--wglow:${this._wxGlow(w.cond)}" data-act="nav" data-v="weather">
         <div class="wtop"><div><div class="wtemp big" data-count="${w.temp ?? 0}" data-d="1">${de(w.temp)}<small class="u">°C</small></div><div class="wcond">${COND[w.cond] || w.cond}</div></div>${wx(w.cond, 88)}</div>
         <div><div class="chips"><span class="chip">${ic('drop', 14)}<b>${de(w.hum, 0)}</b>%</span><span class="chip">${ic('wind', 14)}<b>${de(w.wind, 0)}</b> ${esc(w.windU)}</span>${w.rain ? `<span class="chip">${ic('rain', 14)}<b>${de(w.rain)}</b> ${esc(w.rainU)}</span>` : ''}${sunChip}</div>${mini ? `<div class="mini">${mini}</div>` : ''}</div></div>
@@ -3670,10 +3683,26 @@ class HomeAurora extends HTMLElement {
     [r.temp, r.hum].forEach(x => { if (x && !this._hist[x]) this._need.add(x); });
     return `<div class="grab"></div><div class="sh"><div class="ico">${ic(r.icon, 24)}</div><div><h2>Heizung · ${esc(r.name)}</h2><p>${esc(status)}</p></div><button class="x" data-act="close">${ic('close', 20)}</button></div>
       <div class="hhero ${heat ? 'heat' : ''}">${dial}<div class="hside">${side}${seg}</div></div>
-      ${this._dhVerdict(r.heat.status)}${hint}${notes}${this._dhPanel(r.heat.status)}${day}${pre ? `<div class="lab2">BETRIEBSART</div><div class="hpre hmodes">${pre}</div>` : ''}${apRow ? `<div class="mcol" style="margin-top:8px">${apRow}</div>` : ''}${dur}${zp}
+      ${this._dhVerdict(r.heat.status)}${this._hNotes(notes, hint)}${this._dhPanel(r.heat.status)}${day}${pre ? `<div class="lab2">BETRIEBSART</div><div class="hpre hmodes">${pre}</div>` : ''}${apRow ? `<div class="mcol" style="margin-top:8px">${apRow}</div>` : ''}${dur}${zp}
       <div class="lab2">STATUS</div>${tiles}${trv}${fine}${house}
       ${this._trend(r, col)}
       <div class="hbtns"><button class="qb" data-act="sched">${ic('clock', 14)}Heizungsplan</button><button class="qb" data-act="room" data-room="${r.id}">${ic(r.icon, 14)}Zurück zum Raum</button></div>`;
+  }
+  /* pz53: Hinweise im Heizungsfenster geordnet – je Zeile ein Symbol, nur das Symbol trägt die Farbe; Probleme (rot) → Warnungen (gelb)
+     → Info (blau) → Status → Erklärungen. Ab vier Hinweisen stehen die ersten drei da, der Rest unter „Weitere Hinweise“. */
+  _hNotes(html, hint) {
+    const t = document.createElement('template'); t.innerHTML = (html || '') + (hint || '');
+    const K = { '#fb7185': 0, '#fbbf24': 1, '#38bdf8': 2 }, hintTx = hint ? (() => { const x = document.createElement('template'); x.innerHTML = hint; return x.content.textContent.trim(); })() : '';
+    const N = [...t.content.children].map((el, i) => {
+      const txt = el.textContent.replace(/\s+/g, ' ').trim(), m = /color:\s*(#[0-9a-f]{6})/i.exec(el.getAttribute('style') || '');
+      let k = m && K[m[1].toLowerCase()] != null ? K[m[1].toLowerCase()] : el.classList.contains('stn') ? 1 : 3;
+      if (hintTx && txt === hintTx) k = 4;
+      const icon = /fenster/i.test(txt) ? 'window' : /lüften/i.test(txt) ? 'wind' : /frost|kälte/i.test(txt) ? 'snow' : /sensor|gemeldet|meldet sich/i.test(txt) ? 'clock' : /lernt|vorschlag/i.test(txt) ? 'sparkle' : /heizgrenze/i.test(txt) ? 'radiator' : k === 4 ? 'pen' : k < 2 ? 'alert' : k === 2 ? 'thermo' : 'check';
+      return { k, i, txt, icon };
+    }).filter(x => x.txt).sort((a, b) => a.k - b.k || a.i - b.i);
+    if (!N.length) return '';
+    const row = x => `<div class="hn k${x.k}">${ic(x.icon, 15)}<span>${esc(x.txt)}</span></div>`, open = !!this._hnOpen, cut = N.length > 3 ? 3 : N.length;
+    return `<div class="hns">${N.slice(0, cut).map(row).join('')}${N.length > cut ? `${open ? N.slice(cut).map(row).join('') : ''}<button class="hnm" data-act="hnmore">${open ? 'Weniger anzeigen' : `Weitere Hinweise (${N.length - cut})`}${ic('chevron', 14)}</button>` : ''}</div>`;
   }
   /* kleiner − Wert + Regler für eine number-Entität (Temperatur, Versatz) */
   _hStep(e, d, u, sign) {
@@ -3892,6 +3921,19 @@ class HomeAurora extends HTMLElement {
     const C = this._banPick(AL); if (!C.length) return '';
     const a = C[0];
     return `<div class="ban ${a.cls}" role="alert"><button class="bmain" data-act="${a.act}" ${a.attrs || ''}><span class="bni">${ic(a.icon, 22)}</span><span class="bnt"><b>${esc(a.text)}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ''}</span>${C.length > 1 ? `<em>+${C.length - 1}</em>` : ''}</button><button class="bnx" data-act="bandis" data-id="${esc(a.id)}" aria-label="Ausblenden">${ic('close', 16)}</button></div>`;
+  }
+  /* Handy-Startseite: genau eine Zeile für alle Hinweise. Der wichtigste steht ausgeschrieben da (Farbe nach Wichtigkeit),
+     der Rest als Zähler; Tippen auf den Zähler öffnet die Liste. Ausgeblendete kritische Hinweise (×) bleiben eine Stunde weg. */
+  _hintRow(AL) {
+    const now = Date.now(), dis = this._banDis || {}, L = (AL || this._alerts()).filter(a => !(a.crit && dis[a.id] && now - dis[a.id] < 36e5));
+    if (!L.length) return '';
+    const a = L[0], n = L.length - 1;
+    return `<div class="ban hr1 ${a.cls}${a.crit ? ' crit' : ''}" role="${a.crit ? 'alert' : 'status'}"><button class="bmain" data-act="${a.act}" ${a.attrs || ''}><span class="bni">${ic(a.icon, 20)}</span><span class="bnt"><b>${esc(a.text)}</b>${a.sub ? `<small${a.tmr ? ` data-tmr="${a.tmr}"` : ''}>${esc(a.sub)}</small>` : ''}</span></button>${n ? `<button class="bnm" data-act="hints" aria-label="Alle ${L.length} Hinweise zeigen">+${n}</button>` : ''}${a.crit ? `<button class="bnx" data-act="bandis" data-id="${esc(a.id)}" aria-label="Ausblenden">${ic('close', 16)}</button>` : ''}</div>`;
+  }
+  _sHints() {
+    const AL = this._alerts();
+    return `<div class="grab"></div><div class="sh"><div class="ico">${ic('alert', 24)}</div><div><h2>Hinweise</h2><p>${AL.length ? AL.length + (AL.length === 1 ? ' Hinweis' : ' Hinweise') + ' · Wichtiges zuerst' : 'Alles ruhig'}</p></div><button class="x" data-act="close">${ic('close', 20)}</button></div>
+      ${AL.length ? `<div class="alerts hlist">${AL.map(a => this._alertHtml(a)).join('')}</div>` : '<div class="empty">✨ Keine Hinweise</div>'}`;
   }
   _qIcon(e) {
     const d = dom(e);
@@ -5982,7 +6024,7 @@ class HomeAurora extends HTMLElement {
     const st = this._sh.scrollTop;
     if (this._sheet.t === 'sched' && this._schedEl && this._sh.contains(this._schedEl)) { this._schedEl.hass = this._h; this._ov.classList.add('show'); return; }
     const r = this._sheet.t === 'room' ? this._c.rooms.find(x => x.id === this._sheet.id) : null;
-    const T = { vroom: () => this._sVRoom(this._sheet.e), persons: () => this._sPersons(), quick: () => this._sQuick(), vent: () => this._sVent(), cal: () => this._sCal(), bat: () => this._sBat(), doors: () => this._sDoors(), sys: () => this._sSys(), waste: () => this._sWaste(), power: () => this._sPower(), sched: () => this._sSched(), set: () => this._sSet(), warn: () => this._sWarn(), radar: () => this._sRadar(), pin: () => this._sPin(), fuel: () => this._sFuel(), plants: () => this._sPlants(), heat: () => this._sHeat(), kid: () => this._sKid(), clean: () => this._sClean(), tv: () => this._sTv(), pzstat: () => this._sPzStat(), music: () => this._sMusic(), radio: () => this._sRadio(), hsf: () => this._sHsf(), shop: () => this._sShop(), cho: () => this._sCho(), nina: () => this._sNina(), fl: () => this._sFl() };
+    const T = { vroom: () => this._sVRoom(this._sheet.e), persons: () => this._sPersons(), quick: () => this._sQuick(), vent: () => this._sVent(), cal: () => this._sCal(), bat: () => this._sBat(), doors: () => this._sDoors(), sys: () => this._sSys(), waste: () => this._sWaste(), power: () => this._sPower(), sched: () => this._sSched(), set: () => this._sSet(), warn: () => this._sWarn(), radar: () => this._sRadar(), pin: () => this._sPin(), fuel: () => this._sFuel(), plants: () => this._sPlants(), heat: () => this._sHeat(), kid: () => this._sKid(), clean: () => this._sClean(), tv: () => this._sTv(), pzstat: () => this._sPzStat(), music: () => this._sMusic(), radio: () => this._sRadio(), hsf: () => this._sHsf(), shop: () => this._sShop(), cho: () => this._sCho(), nina: () => this._sNina(), hints: () => this._sHints(), fl: () => this._sFl() };
     const qn = this.shadowRoot.getElementById('qname'), qv = qn ? qn.value : null, qf = qn && this.shadowRoot.activeElement === qn;
     const an = this.shadowRoot.getElementById('annq'), av = an ? an.value : null, af = an && this.shadowRoot.activeElement === an;
     const sq = this.shadowRoot.getElementById('shopq'), sv = sq ? sq.value : null, sf = sq && this.shadowRoot.activeElement === sq;
@@ -6000,7 +6042,7 @@ class HomeAurora extends HTMLElement {
     this._rdrMount();
     if (this._need.size) this._loadHist();
   }
-  _closeSheet() { this._sheet = null; this._shKey = null; this._schedEl = null; this._armed = false; this._ov.classList.remove('show', 'rdfull'); this._rdrMount(); }
+  _closeSheet() { this._sheet = null; this._hnOpen = false; this._shKey = null; this._schedEl = null; this._armed = false; this._ov.classList.remove('show', 'rdfull'); this._rdrMount(); }
   _todSet() {
     const s = this._s(this._c.sun), el = s?.attributes?.elevation;
     let t;
@@ -6198,6 +6240,8 @@ class HomeAurora extends HTMLElement {
       case 'kid': this._sheet = { t: 'kid', i: parseInt(el.dataset.i, 10) || 0 }; this._renderSheet(); break;
       case 'flk': this._sheet = { t: 'fl', i: parseInt(el.dataset.i, 10) || 0 }; this._renderSheet(); break;
       case 'nina': this._sheet = { t: 'nina' }; this._renderSheet(); break;
+      case 'hints': this._sheet = { t: 'hints' }; this._renderSheet(); break;
+      case 'hnmore': this._hnOpen = !this._hnOpen; this._renderSheet(); break;
       case 'fltreset': this._fltReset(el.dataset.e); break;
       case 'pz': if (!this._pzOn()) break; if (!this._pzView()) { this._sheet = { t: 'clean' }; this._renderSheet(); break; } this._v = 'clean'; this._enter = true; this._counted = false; this._closeSheet(); this._render(); this.scrollIntoView?.({ block: 'start' }); break;
       case 'pzf': { const st = this._pzSt(); if (st) { st.f = e; st.q = ''; this._pzRefresh(); } break; }

@@ -149,6 +149,8 @@
       case 'kid': this._sheet = { t: 'kid', i: parseInt(el.dataset.i, 10) || 0 }; this._renderSheet(); break;
       case 'flk': this._sheet = { t: 'fl', i: parseInt(el.dataset.i, 10) || 0 }; this._renderSheet(); break;
       case 'nina': this._sheet = { t: 'nina' }; this._renderSheet(); break;
+      case 'hints': this._sheet = { t: 'hints' }; this._renderSheet(); break;
+      case 'hnmore': this._hnOpen = !this._hnOpen; this._renderSheet(); break;
       case 'fltreset': this._fltReset(el.dataset.e); break;
       case 'pz': if (!this._pzOn()) break; if (!this._pzView()) { this._sheet = { t: 'clean' }; this._renderSheet(); break; } this._v = 'clean'; this._enter = true; this._counted = false; this._closeSheet(); this._render(); this.scrollIntoView?.({ block: 'start' }); break;
       case 'pzf': { const st = this._pzSt(); if (st) { st.f = e; st.q = ''; this._pzRefresh(); } break; }

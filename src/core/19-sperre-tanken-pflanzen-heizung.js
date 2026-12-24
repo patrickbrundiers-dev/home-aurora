@@ -183,10 +183,26 @@
     [r.temp, r.hum].forEach(x => { if (x && !this._hist[x]) this._need.add(x); });
     return `<div class="grab"></div><div class="sh"><div class="ico">${ic(r.icon, 24)}</div><div><h2>Heizung · ${esc(r.name)}</h2><p>${esc(status)}</p></div><button class="x" data-act="close">${ic('close', 20)}</button></div>
       <div class="hhero ${heat ? 'heat' : ''}">${dial}<div class="hside">${side}${seg}</div></div>
-      ${this._dhVerdict(r.heat.status)}${hint}${notes}${this._dhPanel(r.heat.status)}${day}${pre ? `<div class="lab2">BETRIEBSART</div><div class="hpre hmodes">${pre}</div>` : ''}${apRow ? `<div class="mcol" style="margin-top:8px">${apRow}</div>` : ''}${dur}${zp}
+      ${this._dhVerdict(r.heat.status)}${this._hNotes(notes, hint)}${this._dhPanel(r.heat.status)}${day}${pre ? `<div class="lab2">BETRIEBSART</div><div class="hpre hmodes">${pre}</div>` : ''}${apRow ? `<div class="mcol" style="margin-top:8px">${apRow}</div>` : ''}${dur}${zp}
       <div class="lab2">STATUS</div>${tiles}${trv}${fine}${house}
       ${this._trend(r, col)}
       <div class="hbtns"><button class="qb" data-act="sched">${ic('clock', 14)}Heizungsplan</button><button class="qb" data-act="room" data-room="${r.id}">${ic(r.icon, 14)}Zurück zum Raum</button></div>`;
+  }
+  /* pz53: Hinweise im Heizungsfenster geordnet – je Zeile ein Symbol, nur das Symbol trägt die Farbe; Probleme (rot) → Warnungen (gelb)
+     → Info (blau) → Status → Erklärungen. Ab vier Hinweisen stehen die ersten drei da, der Rest unter „Weitere Hinweise“. */
+  _hNotes(html, hint) {
+    const t = document.createElement('template'); t.innerHTML = (html || '') + (hint || '');
+    const K = { '#fb7185': 0, '#fbbf24': 1, '#38bdf8': 2 }, hintTx = hint ? (() => { const x = document.createElement('template'); x.innerHTML = hint; return x.content.textContent.trim(); })() : '';
+    const N = [...t.content.children].map((el, i) => {
+      const txt = el.textContent.replace(/\s+/g, ' ').trim(), m = /color:\s*(#[0-9a-f]{6})/i.exec(el.getAttribute('style') || '');
+      let k = m && K[m[1].toLowerCase()] != null ? K[m[1].toLowerCase()] : el.classList.contains('stn') ? 1 : 3;
+      if (hintTx && txt === hintTx) k = 4;
+      const icon = /fenster/i.test(txt) ? 'window' : /lüften/i.test(txt) ? 'wind' : /frost|kälte/i.test(txt) ? 'snow' : /sensor|gemeldet|meldet sich/i.test(txt) ? 'clock' : /lernt|vorschlag/i.test(txt) ? 'sparkle' : /heizgrenze/i.test(txt) ? 'radiator' : k === 4 ? 'pen' : k < 2 ? 'alert' : k === 2 ? 'thermo' : 'check';
+      return { k, i, txt, icon };
+    }).filter(x => x.txt).sort((a, b) => a.k - b.k || a.i - b.i);
+    if (!N.length) return '';
+    const row = x => `<div class="hn k${x.k}">${ic(x.icon, 15)}<span>${esc(x.txt)}</span></div>`, open = !!this._hnOpen, cut = N.length > 3 ? 3 : N.length;
+    return `<div class="hns">${N.slice(0, cut).map(row).join('')}${N.length > cut ? `${open ? N.slice(cut).map(row).join('') : ''}<button class="hnm" data-act="hnmore">${open ? 'Weniger anzeigen' : `Weitere Hinweise (${N.length - cut})`}${ic('chevron', 14)}</button>` : ''}</div>`;
   }
   /* kleiner − Wert + Regler für eine number-Entität (Temperatur, Versatz) */
   _hStep(e, d, u, sign) {

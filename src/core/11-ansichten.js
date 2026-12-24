@@ -26,11 +26,12 @@
   _vHome() {
     const { c, L, open, V, vr, VD, w, fc, sentence, mini, ex, xr, sunChip, bathState, bathBusy, bathSub } = this._homeBits();
     const AL = this._alerts();
-    const BP = this._banPick(AL)[0], CH = AL.filter(a => a !== BP);
-    return `${this._banner(AL)}${CH.length ? `<div class="alerts">${CH.map(a => this._alertHtml(a)).join('')}</div>` : ''}${this._quick()}<div class="bento">
+    /* pz53: Kopf entschlackt – eine Hinweiszeile (wichtigster Hinweis ausgeschrieben, Rest als „+N“ → Liste), Szenen unter der Begrüßung */
+    return `${this._hintRow(AL)}<div class="bento">
       <div class="c hero s8" style="--i:0">${WALL_UI ? '' : this._xmasMini('xtmh')}<div class="hl"><div><div class="hello">${this._greet()}</div><div class="clock big" id="clk">${this._clockStr()}</div>
         <div class="date">${new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</div><div class="sum">${sentence}</div>${this._xmasMsg()}</div>
         <div class="pp" style="margin-top:20px">${this._persons()}</div></div>${this._rings()}</div>
+      <div class="s12 hqa">${this._quick()}</div>
       <div class="c wxh s4 tap" style="--i:1;--wglow:${this._wxGlow(w.cond)}" data-act="nav" data-v="weather">
         <div class="wtop"><div><div class="wtemp big" data-count="${w.temp ?? 0}" data-d="1">${de(w.temp)}<small class="u">°C</small></div><div class="wcond">${COND[w.cond] || w.cond}</div></div>${wx(w.cond, 88)}</div>
         <div><div class="chips"><span class="chip">${ic('drop', 14)}<b>${de(w.hum, 0)}</b>%</span><span class="chip">${ic('wind', 14)}<b>${de(w.wind, 0)}</b> ${esc(w.windU)}</span>${w.rain ? `<span class="chip">${ic('rain', 14)}<b>${de(w.rain)}</b> ${esc(w.rainU)}</span>` : ''}${sunChip}</div>${mini ? `<div class="mini">${mini}</div>` : ''}</div></div>

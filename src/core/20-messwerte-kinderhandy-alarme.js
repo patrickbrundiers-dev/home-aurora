@@ -175,6 +175,19 @@
     const a = C[0];
     return `<div class="ban ${a.cls}" role="alert"><button class="bmain" data-act="${a.act}" ${a.attrs || ''}><span class="bni">${ic(a.icon, 22)}</span><span class="bnt"><b>${esc(a.text)}</b>${a.sub ? `<small>${esc(a.sub)}</small>` : ''}</span>${C.length > 1 ? `<em>+${C.length - 1}</em>` : ''}</button><button class="bnx" data-act="bandis" data-id="${esc(a.id)}" aria-label="Ausblenden">${ic('close', 16)}</button></div>`;
   }
+  /* Handy-Startseite: genau eine Zeile für alle Hinweise. Der wichtigste steht ausgeschrieben da (Farbe nach Wichtigkeit),
+     der Rest als Zähler; Tippen auf den Zähler öffnet die Liste. Ausgeblendete kritische Hinweise (×) bleiben eine Stunde weg. */
+  _hintRow(AL) {
+    const now = Date.now(), dis = this._banDis || {}, L = (AL || this._alerts()).filter(a => !(a.crit && dis[a.id] && now - dis[a.id] < 36e5));
+    if (!L.length) return '';
+    const a = L[0], n = L.length - 1;
+    return `<div class="ban hr1 ${a.cls}${a.crit ? ' crit' : ''}" role="${a.crit ? 'alert' : 'status'}"><button class="bmain" data-act="${a.act}" ${a.attrs || ''}><span class="bni">${ic(a.icon, 20)}</span><span class="bnt"><b>${esc(a.text)}</b>${a.sub ? `<small${a.tmr ? ` data-tmr="${a.tmr}"` : ''}>${esc(a.sub)}</small>` : ''}</span></button>${n ? `<button class="bnm" data-act="hints" aria-label="Alle ${L.length} Hinweise zeigen">+${n}</button>` : ''}${a.crit ? `<button class="bnx" data-act="bandis" data-id="${esc(a.id)}" aria-label="Ausblenden">${ic('close', 16)}</button>` : ''}</div>`;
+  }
+  _sHints() {
+    const AL = this._alerts();
+    return `<div class="grab"></div><div class="sh"><div class="ico">${ic('alert', 24)}</div><div><h2>Hinweise</h2><p>${AL.length ? AL.length + (AL.length === 1 ? ' Hinweis' : ' Hinweise') + ' · Wichtiges zuerst' : 'Alles ruhig'}</p></div><button class="x" data-act="close">${ic('close', 20)}</button></div>
+      ${AL.length ? `<div class="alerts hlist">${AL.map(a => this._alertHtml(a)).join('')}</div>` : '<div class="empty">✨ Keine Hinweise</div>'}`;
+  }
   _qIcon(e) {
     const d = dom(e);
     return e.startsWith('builtin:') ? 'moon' : d === 'scene' ? 'sparkle' : d === 'light' ? 'bulb' : d === 'switch' ? 'plug' : d === 'cover' ? 'window' : d === 'input_boolean' ? 'cog' : 'play';
