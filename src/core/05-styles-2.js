@@ -567,4 +567,16 @@ input.rx-bar[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;borde
 .ninal{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none}
 .fltb{height:5px;border-radius:99px;background:rgba(var(--wh),.1);margin-top:6px;overflow:hidden;max-width:220px}.fltb u{display:block;height:100%;border-radius:99px}.vst .fltb{max-width:none;margin-top:8px}
 .fld{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.fld div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:12px;background:rgba(var(--wh),.05);font-size:12.5px}.fld b{font-size:11px;color:var(--tx3);font-weight:600}.fld .td{background:rgba(94,234,212,.12);outline:1px solid rgba(94,234,212,.4)}.fld .td b{color:var(--acc)}
+/* pz53: Handy-Kopf – eine Hinweiszeile, Liste aller Hinweise, Szenen unter der Begrüßung */
+.ban.info{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.4);color:#bae6fd}.ban.ok{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.4);color:#a7f3d0}
+.app.light .ban.info{color:#075985;background:rgba(56,189,248,.16)}.app.light .ban.ok{color:#065f46;background:rgba(52,211,153,.18)}
+.ban .bnm{flex:none;min-width:52px;padding:0 12px;font-weight:700;font-size:14px;color:inherit;border-left:1px solid rgba(var(--wh),.12)}
+.hr1 .bmain{padding:9px 12px;gap:10px}.hr1 .bni{width:34px;height:34px;border-radius:11px}.hr1 .bnt b{font-size:14px}.hr1 .bnt b,.hr1 .bnt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alerts.hlist{flex-direction:column;flex-wrap:nowrap;overflow:visible;margin:0;padding:0}.alerts.hlist .al{width:100%;flex:none}
+.hqa .qa{margin-bottom:0}@media (min-width:861px){.bento>.hqa{grid-row:2}}
+/* pz53: Hinweise im Heizungsfenster */
+.hns{display:flex;flex-direction:column;gap:2px;margin:12px 0 4px;padding:6px 12px;border-radius:16px;background:rgba(var(--wh),.04);border:1px solid var(--line)}
+.hn{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start;padding:7px 0;font-size:13px;line-height:1.4;color:var(--tx2);border-bottom:1px solid var(--line)}.hn:last-of-type{border-bottom:0}.hn svg{margin-top:1px}
+.hn.k0 svg{color:#fb7185}.hn.k0 span{color:var(--tx)}.hn.k1 svg{color:#fbbf24}.hn.k2 svg{color:#38bdf8}.hn.k3 svg{color:var(--tx3)}.hn.k4{color:var(--tx3);font-size:12.5px}.hn.k4 svg{color:var(--tx3)}
+.hnm{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;padding:8px 0 4px;font-size:12.5px;font-weight:600;color:var(--acc)}
 `;
