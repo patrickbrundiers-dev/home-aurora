@@ -23,6 +23,8 @@ const CSSW = `
 /* bis 1500 px: Platz für Schnellaktionen – Musik/Wandtablet nur als Symbol, Zusatzzeilen bei vielen Hinweisen weg */
 @media (max-width:1499px){.ctop .tb:not(.on){padding:9px 11px}.ctop .tb:not(.on) span{display:none}.ctop .alerts.many .al small{display:none}.ctop .qa{min-width:150px}}
 .ctop .gap{flex:1}
+.ctop .qp.qi{padding-left:11px;padding-right:11px}.ctop .qp.qi span{display:none}
+.ctop .alerts.ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);padding-right:28px}
 .ctop .tb{flex:none;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(var(--wh),.07);border:1px solid var(--line);font-size:13px;color:var(--tx2);white-space:nowrap}
 .ctop .tb:hover{color:var(--tx);background:rgba(var(--wh),.12)}
 .ctop .tb.mus span{max-width:170px;overflow:hidden;text-overflow:ellipsis}.ctop .tb.mus.on{color:#5eead4;border-color:rgba(94,234,212,.4);background:rgba(94,234,212,.12)}
@@ -87,7 +89,9 @@ const CSSW = `
   .rooms .rg{gap:8px}.rooms .rm{padding:8px 10px 9px;gap:2px}.rooms .rm .rb{flex-wrap:wrap;row-gap:1px;gap:6px;font-size:11.5px}
   .rooms .rm .rw,.rooms .rm .rw .ring{width:34px;height:34px}.rooms .rm .rv{font-size:22px}.rooms .rm .rt{font-size:12.5px}
 }
-.rooms .rm .rb{min-width:0}.rooms .rm{overflow:hidden}
+/* Raumkacheln nie abschneiden: Infozeile genau eine Zeile hoch, was nicht ganz passt, rutscht unsichtbar in die zweite (Inhalt kommt kompakt und nach Wichtigkeit aus _roomTile), Zeilen mindestens so hoch wie der Inhalt – reicht der Platz nicht, scrollt das Raster */
+.rooms .rm .rb{min-width:0;flex-wrap:wrap!important;white-space:nowrap;overflow:hidden;height:16px;row-gap:4px!important;align-content:flex-start}.rooms .rm{overflow:hidden}
+@media (min-width:1200px){.rooms .rg{grid-auto-rows:minmax(min-content,1fr)}}
 .alt .xr .s{white-space:normal;overflow:visible;text-overflow:clip}
 /* Tablet quer, schmaler: zwei Spalten, Seite scrollt */
 @media (max-width:1199px){
@@ -116,6 +120,7 @@ class HomeAuroraWide extends HomeAurora {
   _fitCock() {
     const el = this._main && this._main.querySelector('.cock'); if (!el) return;
     if (!this._fcR) { this._fcR = 1; addEventListener('resize', () => this._fitCock()); }
+    this._fitTop(el);
     const t = el.getBoundingClientRect().top, pb = parseFloat(getComputedStyle(this._main).paddingBottom) || 16, ih = window.innerHeight || document.documentElement.clientHeight;
     if (!(ih > 0) || t > ih) return;
     this.style.setProperty('--cockh', Math.max(620, Math.floor(ih - t - pb)) + 'px');
@@ -125,6 +130,18 @@ class HomeAuroraWide extends HomeAurora {
     if (!this._fro && typeof ResizeObserver === 'function') this._fro = new ResizeObserver(() => { cancelAnimationFrame(this._froF); this._froF = requestAnimationFrame(refit); });
     if (this._fro) for (const c of el.querySelectorAll('.col>.c')) this._fro.observe(c);
     clearTimeout(this._fitT); this._fitT = setTimeout(refit, 700);
+  }
+  /* Kopfleiste: Schnellaktionen, die nicht ganz hineinpassen, von hinten nach vorn nur als Symbol zeigen (statt halber Chips wie „T…“);
+     Hinweise, die seitlich scrollen, rechts weich ausblenden, damit man sieht, dass es weitergeht */
+  _fitTop(el) {
+    const top = el.querySelector('.ctop'); if (!top) return;
+    const qa = top.querySelector('.qa'), al = top.querySelector('.alerts');
+    if (qa) {
+      const B = [...qa.querySelectorAll('.qp:not(.qe)')];
+      B.forEach(b => b.classList.remove('qi'));
+      for (let i = B.length - 1; i >= 0 && qa.scrollWidth > qa.clientWidth + 1; i--) B[i].classList.add('qi');
+    }
+    if (al) al.classList.toggle('ovf', al.scrollWidth > al.clientWidth + 1);
   }
   /* Spalten füllen: optionale Zeilen (.fi, data-fp = Reihenfolge) nur einblenden, solange nichts abgeschnitten wird */
   _fitCols(el) {
@@ -202,7 +219,7 @@ class HomeAuroraWide extends HomeAurora {
           ${alltag.length ? `<div class="c fix" style="--i:6"><div class="alt">${alltag.join('')}</div></div>` : ''}
         </div>
         <div class="col c2">
-          <div class="c rooms grow" style="--i:3"><div class="h">${ic('grid', 14)}Räume<span class="r">${c.rooms.length} Räume</span></div><div class="rg">${c.rooms.map((r, i) => this._roomTile(r, true, 4 + i)).join('')}</div></div>
+          <div class="c rooms grow" style="--i:3"><div class="h">${ic('grid', 14)}Räume<span class="r">${c.rooms.length} Räume</span></div><div class="rg">${c.rooms.map((r, i) => this._roomTile(r, true, 4 + i, true)).join('')}</div></div>
           <div class="c chartc grow" style="--i:9"><div class="h">${ic('thermo', 14)}Temperaturen<span class="r">letzte 24 Stunden</span></div>${this._chart(this._tempSeries(false), { h: Math.round(Math.max(120, Math.min(340, vh * 0.255))), dec: 1 })}</div>
         </div>
         <div class="col c3">

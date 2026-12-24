@@ -301,16 +301,21 @@ class HomeAurora extends HTMLElement {
       <div class="bub">${ic('bulb', 22)}</div><div class="n">${esc(at.friendly_name || e)}</div><div class="s">${on ? (pct != null ? pct + ' %' : 'An') : 'Aus'}</div>
       ${on && dim ? `<input type="range" min="1" max="100" value="${pct ?? 100}" style="--v:${pct ?? 100}%" data-act="bright" data-e="${e}">` : ''}</div>`;
   }
-  _roomTile(r, big, i) {
+  /* compact (Wandtablet-Startseite): eine Infozeile ohne Umbruch – zuerst Heizen/Soll, Luftfeuchte nur wenn auffällig, Lichter nur wenn welche an sind */
+  _roomTile(r, big, i, compact) {
     const I = this._room(r);
     const flame = I.act === 'heating';
     const hl = this._humLevel(I);
+    const stl = I.stale != null ? `<span class="stl" title="Sensor ohne Meldung">${ic('clock', 14)}${this._agoTxt(I.stale)}</span>` : '';
+    const hum = I.hum != null && (!compact || hl || I.hum < 35) ? `<span class="${hl ? 'hw hw' + hl : ''}">${ic('drop', 14)}${de(I.hum, 0)}%</span>` : '';
+    const lit = I.lights.length && (!compact || I.on.length) ? `<span class="${I.on.length ? 'on' : ''}">${ic('bulb', 14)}${I.on.length}/${I.lights.length}</span>` : '';
+    const heat = flame ? `<span class="heat">${ic('flame', 14)}heizt</span>` : (I.target != null && I.mode !== 'off' ? `<span>${ic('thermo', 14)}${de(I.target)}°</span>` : '');
     return `<div class="c tap rm ${I.on.length ? 'lit' : ''} ${I.stale != null ? 'stale' : ''}" style="--glow:${I.glow};--i:${i}" data-act="room" data-room="${r.id}">
       <div class="rt"><span>${esc(r.name)}</span>${I.open ? `<span class="wbd" title="Fenster offen">${ic('window', 18)}</span>` : ''}</div>
       <div class="rmid"><div class="rw ${I.temp == null ? 'nr' : ''}">${this._ring(I.temp)}<span class="ri">${ic(r.icon, 22)}</span></div>
         <div class="rv big">${I.temp != null ? de(I.temp) + '<small class="u">°</small>' : I.on.length + '<small class="u">an</small>'}</div></div>
       ${big && r.temp ? this._spark(r.temp) : ''}
-      <div class="rb">${I.stale != null ? `<span class="stl" title="Sensor ohne Meldung">${ic('clock', 14)}${this._agoTxt(I.stale)}</span>` : ''}${I.hum != null ? `<span class="${hl ? 'hw hw' + hl : ''}">${ic('drop', 14)}${de(I.hum, 0)}%</span>` : ''}${I.lights.length ? `<span class="${I.on.length ? 'on' : ''}">${ic('bulb', 14)}${I.on.length}/${I.lights.length}</span>` : ''}${flame ? `<span class="heat">${ic('flame', 14)}heizt</span>` : (I.target != null && I.mode !== 'off' ? `<span>${ic('thermo', 14)}${de(I.target)}°</span>` : '')}</div>
+      <div class="rb">${compact ? stl + heat + hum + lit : stl + hum + lit + heat}</div>
       ${big && I.lights.length ? `<div><button class="qb ${I.on.length ? 'on' : ''}" data-act="room-lights" data-room="${r.id}">${ic('bulb', 14)}${I.on.length ? 'Alle aus' : 'Alle an'}</button></div>` : ''}
     </div>`;
   }

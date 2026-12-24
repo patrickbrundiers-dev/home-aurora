@@ -344,7 +344,7 @@ const wx = (cond, size = 64) => {
 
 /* ───────────── Stylesheet ───────────── */
 const CSS = `
-:host{display:block;--wh:255,255,255;--bg0:#060a16;--tx:#f4f7ff;--tx2:rgba(244,247,255,.64);--tx3:rgba(244,247,255,.38);--line:rgba(var(--wh),.1);
+:host{display:block;--wh:255,255,255;--bg0:#060a16;--tx:#f4f7ff;--tx2:rgba(244,247,255,.64);--tx3:rgba(244,247,255,.52);--line:rgba(var(--wh),.1);
   --acc:#5eead4;--acc2:#818cf8;--warm:#fbbf24;--bad:#fb7185;--ok:#34d399;--r:28px;
   --b1:rgba(99,102,241,.55);--b2:rgba(20,184,166,.45);--b3:rgba(236,72,153,.28);--b4:rgba(56,189,248,.35);
   font-family:ui-sans-serif,"SF Pro Display","Inter","Segoe UI",Roboto,system-ui,sans-serif;color:var(--tx);min-height:calc(100vh - var(--header-height,0px));
@@ -390,7 +390,7 @@ main{padding:26px 28px 40px 8px;max-width:1380px;width:100%}
 .tap:hover{transform:translateY(-3px);border-color:rgba(var(--wh),.22)}.tap:active{transform:scale(.985)}
 .enter .c{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*50ms)}
 @keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
-.h{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);margin-bottom:14px}
+.h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);margin-bottom:14px}
 .h .i{opacity:.8}.h .r{margin-left:auto;letter-spacing:0;text-transform:none;font-weight:500;font-size:12px;color:var(--tx2)}
 .big{font-weight:200;line-height:1;letter-spacing:-.03em}
 small.u{font-size:.4em;font-weight:300;color:var(--tx2);letter-spacing:0;margin-left:3px}
@@ -501,7 +501,7 @@ small.u{font-size:.4em;font-weight:300;color:var(--tx2);letter-spacing:0;margin-
 .sum2{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:6px}
 .sbig{padding:16px 18px;border-radius:22px;background:linear-gradient(150deg,rgba(251,191,36,.24),rgba(var(--wh),.04));border:1px solid var(--line);display:flex;align-items:baseline;gap:10px}.sbig .big{font-size:48px}.sbig span{font-size:14px;color:var(--tx2)}
 .alloff{padding:0 20px;border-radius:22px;background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.4);color:#fecdd3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:500;transition:.25s}.alloff:hover{background:rgba(251,113,133,.25)}
-.lab2{font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--tx3);margin:20px 4px 10px}
+.lab2{font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--tx3);margin:20px 4px 10px}
 .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 .lt{position:relative;padding:14px;border-radius:22px;background:rgba(var(--wh),.04);border:1px solid rgba(var(--wh),.08);display:flex;flex-direction:column;gap:3px;min-height:92px;cursor:pointer;transition:all .3s;user-select:none;-webkit-user-select:none}
 .lt:active{transform:scale(.97)}
@@ -582,7 +582,7 @@ const CSS3 = `
 .seg.wide{display:flex;width:100%}.seg.wide button{flex:1;justify-content:center}
 .h .r .seg{margin:-4px -4px -4px 0}
 /* v5: Ambient */
-.amb{position:fixed;inset:0;z-index:80;display:none;background:radial-gradient(120% 100% at 50% 0%,#101a3a,#03050d 70%);color:#f4f7ff;overflow:hidden;cursor:pointer;--wh:255,255,255;--tx:#f4f7ff;--tx2:rgba(244,247,255,.66);--tx3:rgba(244,247,255,.4);--line:rgba(255,255,255,.12)}
+.amb{position:fixed;inset:0;z-index:80;display:none;background:radial-gradient(120% 100% at 50% 0%,#101a3a,#03050d 70%);color:#f4f7ff;overflow:hidden;cursor:pointer;--wh:255,255,255;--tx:#f4f7ff;--tx2:rgba(244,247,255,.66);--tx3:rgba(244,247,255,.54);--line:rgba(255,255,255,.12)}
 .amb.show{display:grid;place-items:center;animation:fade .6s both}
 .app.ambon>.bg,.app.ambon>.shell,.app.ambon>.ov{visibility:hidden}.app.ambon>.bg *,.app.ambon>.shell *{animation-play-state:paused!important}
 .ambin{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,18px);padding:24px;text-align:center;transition:transform 4s ease-in-out;max-width:100%}
@@ -596,6 +596,9 @@ const CSS3 = `
 .ambx b{display:inline-flex;align-items:center;gap:6px;font-weight:500;color:#7dd3fc}
 .ambn{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.07);font-size:clamp(14px,2vw,18px)}.ambn.warn{color:#fbbf24;background:rgba(251,191,36,.12)}.ambn small{color:var(--tx3);font-size:.85em;margin-left:4px}
 .ambp{justify-content:center;margin-top:6px}.ambh{font-size:12px;color:var(--tx3);margin-top:10px}
+.ambn.more{color:var(--tx2);background:rgba(255,255,255,.04)}
+.amb.af1 .ambin{gap:clamp(6px,1.2vh,12px);padding:12px 24px}.amb.af1 .ambc{font-size:min(26vw,200px,17vh)}.amb.af1 .ambr{margin-top:0}.amb.af1 .ambw .wx{width:52px;height:52px}
+.amb.af2 .ambh{display:none}.amb.af2 .ambfx{padding:6px 16px}.amb.af2 .ambf .wx{width:28px;height:28px}.amb.af2 .ambl,.amb.af2 .ambp{margin-top:0}
 /* v5: Heller Modus */
 .app{color:var(--tx)}
 .app.light .al.warn{color:#92400e;background:rgba(251,191,36,.22)}.app.light .al.bad{color:#9f1239;background:rgba(251,113,133,.18)}.app.light .al.info{color:#075985;background:rgba(56,189,248,.18)}.app.light .al.ok{color:#065f46}
@@ -603,13 +606,13 @@ const CSS3 = `
 .app.light .alloff{color:#be123c}.app.light .seg button.on{color:var(--tx)}.app.light .nb.on:hover{color:var(--tx)}
 .app.light .xr .ico,.app.light .vr .ico{background:rgba(15,23,42,.06)}
 .app.light .sw{background:rgba(15,23,42,.18)}.app.light .sw.on{background:var(--acc)}
-.app.light{--bg0:#e9eef8;--tx:#0f172a;--tx2:rgba(15,23,42,.68);--tx3:rgba(15,23,42,.45);--line:rgba(15,23,42,.1);--wh:15,23,42;--acc:#0d9488;--acc2:#4f46e5;--warm:#d97706;--bad:#e11d48;--ok:#059669;--b1:rgba(99,102,241,.22);--b2:rgba(20,184,166,.2);--b3:rgba(236,72,153,.12);--b4:rgba(56,189,248,.2)}
+.app.light{--bg0:#e9eef8;--tx:#0f172a;--tx2:rgba(15,23,42,.68);--tx3:rgba(15,23,42,.58);--line:rgba(15,23,42,.1);--wh:15,23,42;--acc:#0d9488;--acc2:#4f46e5;--warm:#d97706;--bad:#e11d48;--ok:#059669;--b1:rgba(99,102,241,.22);--b2:rgba(20,184,166,.2);--b3:rgba(236,72,153,.12);--b4:rgba(56,189,248,.2)}
 .app.light[data-tod=day]{--bg0:#e6f0fb}.app.light[data-tod=dusk]{--bg0:#efe9f8}.app.light[data-tod=night]{--bg0:#e7ebf5}
 .app.light .grain{opacity:.03}
 .app.light .c{background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(255,255,255,.58));box-shadow:0 14px 34px -22px rgba(30,41,90,.45),inset 0 1px 0 rgba(255,255,255,.9);border-color:rgba(15,23,42,.07)}
 .app.light .c.hero{background:radial-gradient(120% 140% at 0% 0%,rgba(94,234,212,.28),transparent 55%),radial-gradient(90% 120% at 100% 100%,rgba(129,140,248,.26),transparent 55%),linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.62))}
 .app.light .c.wxh{background:radial-gradient(100% 90% at 80% 0%,var(--wglow,rgba(56,189,248,.3)),transparent 60%),linear-gradient(150deg,rgba(255,255,255,.9),rgba(255,255,255,.62))}
-.app.light .c.sky{--tx:#f4f7ff;--tx2:rgba(244,247,255,.74);--tx3:rgba(244,247,255,.5);--wh:255,255,255;--line:rgba(255,255,255,.18);color:#f4f7ff;box-shadow:0 14px 34px -18px rgba(15,23,42,.5)}
+.app.light .c.sky{--tx:#f4f7ff;--tx2:rgba(244,247,255,.74);--tx3:rgba(244,247,255,.62);--wh:255,255,255;--line:rgba(255,255,255,.18);color:#f4f7ff;box-shadow:0 14px 34px -18px rgba(15,23,42,.5)}
 .app.light .nb.on{color:var(--tx);background:linear-gradient(145deg,rgba(13,148,136,.2),rgba(79,70,229,.18));box-shadow:inset 0 0 0 1px rgba(15,23,42,.08),0 8px 24px -8px rgba(13,148,136,.35)}
 .app.light .nb .lab,.app.light .toast{background:#fff;color:var(--tx);box-shadow:0 8px 24px -10px rgba(15,23,42,.35)}
 .app.light .logo::after{background:#fff}.app.light .av::after{border-color:#fff}
@@ -1984,16 +1987,21 @@ class HomeAurora extends HTMLElement {
       <div class="bub">${ic('bulb', 22)}</div><div class="n">${esc(at.friendly_name || e)}</div><div class="s">${on ? (pct != null ? pct + ' %' : 'An') : 'Aus'}</div>
       ${on && dim ? `<input type="range" min="1" max="100" value="${pct ?? 100}" style="--v:${pct ?? 100}%" data-act="bright" data-e="${e}">` : ''}</div>`;
   }
-  _roomTile(r, big, i) {
+  /* compact (Wandtablet-Startseite): eine Infozeile ohne Umbruch – zuerst Heizen/Soll, Luftfeuchte nur wenn auffällig, Lichter nur wenn welche an sind */
+  _roomTile(r, big, i, compact) {
     const I = this._room(r);
     const flame = I.act === 'heating';
     const hl = this._humLevel(I);
+    const stl = I.stale != null ? `<span class="stl" title="Sensor ohne Meldung">${ic('clock', 14)}${this._agoTxt(I.stale)}</span>` : '';
+    const hum = I.hum != null && (!compact || hl || I.hum < 35) ? `<span class="${hl ? 'hw hw' + hl : ''}">${ic('drop', 14)}${de(I.hum, 0)}%</span>` : '';
+    const lit = I.lights.length && (!compact || I.on.length) ? `<span class="${I.on.length ? 'on' : ''}">${ic('bulb', 14)}${I.on.length}/${I.lights.length}</span>` : '';
+    const heat = flame ? `<span class="heat">${ic('flame', 14)}heizt</span>` : (I.target != null && I.mode !== 'off' ? `<span>${ic('thermo', 14)}${de(I.target)}°</span>` : '');
     return `<div class="c tap rm ${I.on.length ? 'lit' : ''} ${I.stale != null ? 'stale' : ''}" style="--glow:${I.glow};--i:${i}" data-act="room" data-room="${r.id}">
       <div class="rt"><span>${esc(r.name)}</span>${I.open ? `<span class="wbd" title="Fenster offen">${ic('window', 18)}</span>` : ''}</div>
       <div class="rmid"><div class="rw ${I.temp == null ? 'nr' : ''}">${this._ring(I.temp)}<span class="ri">${ic(r.icon, 22)}</span></div>
         <div class="rv big">${I.temp != null ? de(I.temp) + '<small class="u">°</small>' : I.on.length + '<small class="u">an</small>'}</div></div>
       ${big && r.temp ? this._spark(r.temp) : ''}
-      <div class="rb">${I.stale != null ? `<span class="stl" title="Sensor ohne Meldung">${ic('clock', 14)}${this._agoTxt(I.stale)}</span>` : ''}${I.hum != null ? `<span class="${hl ? 'hw hw' + hl : ''}">${ic('drop', 14)}${de(I.hum, 0)}%</span>` : ''}${I.lights.length ? `<span class="${I.on.length ? 'on' : ''}">${ic('bulb', 14)}${I.on.length}/${I.lights.length}</span>` : ''}${flame ? `<span class="heat">${ic('flame', 14)}heizt</span>` : (I.target != null && I.mode !== 'off' ? `<span>${ic('thermo', 14)}${de(I.target)}°</span>` : '')}</div>
+      <div class="rb">${compact ? stl + heat + hum + lit : stl + hum + lit + heat}</div>
       ${big && I.lights.length ? `<div><button class="qb ${I.on.length ? 'on' : ''}" data-act="room-lights" data-room="${r.id}">${ic('bulb', 14)}${I.on.length ? 'Alle aus' : 'Alle an'}</button></div>` : ''}
     </div>`;
   }
@@ -2339,7 +2347,9 @@ class HomeAurora extends HTMLElement {
     if (MS.length) A.push({ id: 'miss', cls: 'warn', icon: 'alert', text: MS.length === 1 ? 'Gerät fehlt' : `${MS.length} Geräte fehlen`, sub: MS[0], act: 'sys' });
     A.push(...this._alertsHome());
     A.unshift(...this._tmrAlerts());
-    return A;
+    /* Wichtiges zuerst, damit es in einer vollen Leiste nie hinten landet: kritisch → Fehler → Warnung/laufender Timer → Info → OK (sonst Reihenfolge wie oben) */
+    const rk = a => a.crit ? 0 : a.cls === 'bad' ? 1 : a.cls === 'warn' || a.tmr ? 2 : a.cls === 'info' ? 3 : 4;
+    return A.map((a, i) => [rk(a), i, a]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]);
   }
   _alertHtml(a) { return `<button class="al ${a.cls}${a.crit ? ' crit' : ''}" data-act="${a.act}" ${a.attrs || ''}>${ic(a.icon, 16)}<span>${esc(a.text)}${a.sub ? ` <small${a.tmr ? ` data-tmr="${a.tmr}"` : ''}>${esc(a.sub)}</small>` : ''}</span>${a.pct != null && !isNaN(a.pct) ? `<i class="alb"><u style="width:${clamp(a.pct, 0, 100)}%"></u></i>` : ''}</button>`; }
 
@@ -2773,7 +2783,7 @@ class HomeAurora extends HTMLElement {
   /* ───────────── v5: Schnellaktionen ───────────── */
   _quick() {
     const q = this._quickList().filter(x => x[0].startsWith('builtin:') || this._s(x[0])), TG = /^(light|switch|input_boolean|fan)\./;
-    return `<div class="qa">${q.map(x => `<button class="qp${TG.test(x[0]) && this._val(x[0]) === 'on' ? ' on' : ''}" data-act="quick" data-e="${esc(x[0])}">${ic(x[2] || 'sparkle', 16)}<span>${esc(x[1])}</span></button>`).join('')}<button class="qp qe" data-act="qedit" aria-label="Schnellaktionen anpinnen oder bearbeiten">${ic(q.length ? 'plus' : 'sparkle', 16)}${q.length ? '' : '<span>Schnellaktionen anpinnen</span>'}</button></div>`;
+    return `<div class="qa">${q.map(x => `<button class="qp${TG.test(x[0]) && this._val(x[0]) === 'on' ? ' on' : ''}" data-act="quick" data-e="${esc(x[0])}" title="${esc(x[1])}">${ic(x[2] || 'sparkle', 16)}<span>${esc(x[1])}</span></button>`).join('')}<button class="qp qe" data-act="qedit" aria-label="Schnellaktionen anpinnen oder bearbeiten">${ic(q.length ? 'plus' : 'sparkle', 16)}${q.length ? '' : '<span>Schnellaktionen anpinnen</span>'}</button></div>`;
   }
   _quickRun(e) {
     const h = this._h;
@@ -3143,7 +3153,8 @@ class HomeAurora extends HTMLElement {
     { const b = this._bathNow(); if (b) chip('bath', `Bad besetzt · ${esc(b.st)} ${esc(this._sinceMin(b.t))}`); }
     if (this._choOn() && this._choOk()) { const S = this._choSum(); if (S.wait) chip('star', `${S.wait} ${S.wait === 1 ? 'wartet' : 'warten'} auf OK`); else if (S.open) chip('star', `Kinder-Aufgaben · ${S.open} offen`); }
     const lights = this._lightsOn().length; if (lights) chip('bulb', `${lights} ${lights === 1 ? 'Licht' : 'Lichter'} an`);
-    return C.join('');
+    /* höchstens 5 Chips (Wichtiges steht vorn), der Rest als Zähler – sonst reicht die Höhe am Wandtablet nicht */
+    return C.length > 5 ? C.slice(0, 4).join('') + `<div class="ambn more"><span>+ ${C.length - 4} weitere</span></div>` : C.join('');
   }
   _ambRender(first) {
     if (!this._amb || !this._amb_el || !this._h) return;
@@ -3159,6 +3170,18 @@ class HomeAurora extends HTMLElement {
       ${avg != null ? `<div class="ambw"><div class="ico">${ic('home', 34)}</div><div><div class="ambt big">${de(avg)}<small>°C</small></div><div class="ambs">innen Ø</div></div></div>` : ''}</div>
       ${this._ambWx(w)}${this._ambMorning()}<div class="ambl">${this._ambChips()}</div>
       <div class="pp ambp">${pe}</div><div class="ambh">Tippen zum Beenden</div></div>`);
+    this._ambFit();
+  }
+  /* Bildschirmschoner an die Höhe anpassen, damit unten nichts abgeschnitten wird: erst Uhr kleiner und Abstände enger (af1),
+     dann Hinweis „Tippen zum Beenden“ weg und Vorhersage kompakter (af2), zuletzt alles gleichmäßig verkleinern. Rand für das Wandern (±25 px) und die Weihnachts-Lichterkette oben bleibt frei. */
+  _ambFit() {
+    const a = this._amb_el, inn = a && a.querySelector('.ambin'); if (!inn) return;
+    const H = (a.clientHeight || innerHeight) - (a.querySelector('.xg') ? 120 : 64); if (!(H > 0)) return;
+    a.classList.remove('af1', 'af2'); inn.style.zoom = '';
+    if (inn.offsetHeight <= H) return;
+    a.classList.add('af1'); if (inn.offsetHeight <= H) return;
+    a.classList.add('af2'); const h = inn.offsetHeight;
+    if (h > H) inn.style.zoom = Math.max(.7, H / h).toFixed(3);
   }
   /* ───────────── v5.2: Lüften – Raumkarte ───────────── */
   _ago(iso) {

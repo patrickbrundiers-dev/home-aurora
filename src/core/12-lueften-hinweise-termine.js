@@ -114,7 +114,9 @@
     if (MS.length) A.push({ id: 'miss', cls: 'warn', icon: 'alert', text: MS.length === 1 ? 'Gerät fehlt' : `${MS.length} Geräte fehlen`, sub: MS[0], act: 'sys' });
     A.push(...this._alertsHome());
     A.unshift(...this._tmrAlerts());
-    return A;
+    /* Wichtiges zuerst, damit es in einer vollen Leiste nie hinten landet: kritisch → Fehler → Warnung/laufender Timer → Info → OK (sonst Reihenfolge wie oben) */
+    const rk = a => a.crit ? 0 : a.cls === 'bad' ? 1 : a.cls === 'warn' || a.tmr ? 2 : a.cls === 'info' ? 3 : 4;
+    return A.map((a, i) => [rk(a), i, a]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]);
   }
   _alertHtml(a) { return `<button class="al ${a.cls}${a.crit ? ' crit' : ''}" data-act="${a.act}" ${a.attrs || ''}>${ic(a.icon, 16)}<span>${esc(a.text)}${a.sub ? ` <small${a.tmr ? ` data-tmr="${a.tmr}"` : ''}>${esc(a.sub)}</small>` : ''}</span>${a.pct != null && !isNaN(a.pct) ? `<i class="alb"><u style="width:${clamp(a.pct, 0, 100)}%"></u></i>` : ''}</button>`; }
 
