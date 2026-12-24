@@ -147,7 +147,8 @@
     { const b = this._bathNow(); if (b) chip('bath', `Bad besetzt · ${esc(b.st)} ${esc(this._sinceMin(b.t))}`); }
     if (this._choOn() && this._choOk()) { const S = this._choSum(); if (S.wait) chip('star', `${S.wait} ${S.wait === 1 ? 'wartet' : 'warten'} auf OK`); else if (S.open) chip('star', `Kinder-Aufgaben · ${S.open} offen`); }
     const lights = this._lightsOn().length; if (lights) chip('bulb', `${lights} ${lights === 1 ? 'Licht' : 'Lichter'} an`);
-    return C.join('');
+    /* höchstens 5 Chips (Wichtiges steht vorn), der Rest als Zähler – sonst reicht die Höhe am Wandtablet nicht */
+    return C.length > 5 ? C.slice(0, 4).join('') + `<div class="ambn more"><span>+ ${C.length - 4} weitere</span></div>` : C.join('');
   }
   _ambRender(first) {
     if (!this._amb || !this._amb_el || !this._h) return;
@@ -163,4 +164,16 @@
       ${avg != null ? `<div class="ambw"><div class="ico">${ic('home', 34)}</div><div><div class="ambt big">${de(avg)}<small>°C</small></div><div class="ambs">innen Ø</div></div></div>` : ''}</div>
       ${this._ambWx(w)}${this._ambMorning()}<div class="ambl">${this._ambChips()}</div>
       <div class="pp ambp">${pe}</div><div class="ambh">Tippen zum Beenden</div></div>`);
+    this._ambFit();
+  }
+  /* Bildschirmschoner an die Höhe anpassen, damit unten nichts abgeschnitten wird: erst Uhr kleiner und Abstände enger (af1),
+     dann Hinweis „Tippen zum Beenden“ weg und Vorhersage kompakter (af2), zuletzt alles gleichmäßig verkleinern. Rand für das Wandern (±25 px) und die Weihnachts-Lichterkette oben bleibt frei. */
+  _ambFit() {
+    const a = this._amb_el, inn = a && a.querySelector('.ambin'); if (!inn) return;
+    const H = (a.clientHeight || innerHeight) - (a.querySelector('.xg') ? 120 : 64); if (!(H > 0)) return;
+    a.classList.remove('af1', 'af2'); inn.style.zoom = '';
+    if (inn.offsetHeight <= H) return;
+    a.classList.add('af1'); if (inn.offsetHeight <= H) return;
+    a.classList.add('af2'); const h = inn.offsetHeight;
+    if (h > H) inn.style.zoom = Math.max(.7, H / h).toFixed(3);
   }
